@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bytewright: The AI-ready data foundation for modern enterprises</title>
+<meta name="description" content="Bytewright is the AI-ready data platform: it cuts data costs, keeps sensitive data compliant by default, and runs wherever you need it: your cloud, your data center or a sovereign cloud.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A; --navy-2:#122B4D; --navy-3:#16325C;
+    --teal:#14B8A6; --blue:#3B82F6;
+    --ink:#0F172A; --muted:#5B6B82; --line:#E3E8EF; --bg:#F7F9FC; --white:#FFFFFF;
+    --soft:#9FB3CC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(11,31,58,.96);backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:22px;letter-spacing:-.3px}
+  .brand .dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--teal);margin-left:2px}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{color:var(--soft);font-size:15px;font-weight:500}
+  .nav ul a:hover{color:#fff}
+  .btn{font-family:inherit;display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-teal{background:var(--teal);color:var(--navy)}
+  .btn-teal:hover{background:#2dd4bf}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+  .btn-ghost:hover{border-color:#fff}
+
+  /* hero */
+  .hero{background:var(--navy);color:#fff;padding:96px 0 104px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(20,184,166,.22),rgba(20,184,166,0) 65%);pointer-events:none}
+  .eyebrow{display:inline-block;color:var(--teal);font-weight:700;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-size:56px;line-height:1.08;letter-spacing:-1.5px;max-width:760px;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p.lead{color:var(--soft);font-size:20px;max-width:640px;margin:22px 0 36px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+  .pill{border:1px solid rgba(159,179,204,.3);color:var(--soft);padding:7px 14px;border-radius:999px;font-size:14px}
+
+  /* sections */
+  section{padding:96px 0}
+  .sec-title{font-size:38px;letter-spacing:-.8px;line-height:1.15;max-width:720px}
+  .sec-sub{color:var(--muted);font-size:18px;max-width:680px;margin-top:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff}
+  .card .ico{width:44px;height:44px;border-radius:11px;background:var(--bg);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .card h3{font-size:20px;margin-bottom:8px;letter-spacing:-.2px}
+  .card p{color:var(--muted);font-size:16px}
+  .bg-soft{background:var(--bg)}
+
+  /* pillars */
+  .pillar{border-radius:18px;padding:32px;background:var(--navy);color:#fff}
+  .pillar .num{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:1.4px}
+  .pillar h3{font-size:24px;margin:10px 0 12px;letter-spacing:-.3px}
+  .pillar p{color:var(--soft);font-size:16px}
+  .pillar ul{list-style:none;margin-top:16px}
+  .pillar li{color:#DCE6F2;font-size:15px;padding:6px 0 6px 22px;position:relative}
+  .pillar li:before{content:"";position:absolute;left:0;top:13px;width:9px;height:9px;border-radius:2px;background:var(--teal)}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;counter-reset:s}
+  .step{padding:26px;border-radius:16px;background:#fff;border:1px solid var(--line);position:relative}
+  .step:before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;font-weight:700;margin-bottom:16px}
+  .step h4{font-size:18px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* deploy */
+  .deploy{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .dep{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff}
+  .dep.feat{border:2px solid var(--teal)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+  .dep h3{font-size:20px;margin-bottom:8px}
+  .dep p{color:var(--muted);font-size:15.5px}
+  .dep .who{margin-top:14px;font-size:14px;color:var(--ink);font-weight:500}
+  .stack{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+  .chip{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:14px;color:var(--muted)}
+
+  /* why */
+  .why{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .compare{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .compare table{width:100%;border-collapse:collapse;font-size:15px}
+  .compare th,.compare td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+  .compare th{background:var(--navy);color:#fff;font-weight:700;font-size:14px}
+  .compare td:nth-child(2),.compare td:nth-child(3){text-align:center;width:120px}
+  .compare th:nth-child(2),.compare th:nth-child(3){text-align:center}
+  .yes{color:var(--teal);font-weight:700}
+  .no{color:#94A3B8}
+  .compare tr:last-child td{border-bottom:none}
+
+  /* CTA */
+  .cta{background:var(--navy);color:#fff;border-radius:24px;padding:64px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .cta h2{font-size:36px;letter-spacing:-.8px;line-height:1.15}
+  .cta p{color:var(--soft);margin-top:14px;font-size:17px}
+  .cta ul{list-style:none;margin-top:18px}
+  .cta li{color:#DCE6F2;padding:5px 0 5px 22px;position:relative;font-size:15.5px}
+  .cta li:before{content:"";position:absolute;left:0;top:12px;width:9px;height:9px;border-radius:2px;background:var(--teal)}
+  form{background:var(--navy-2);border:1px solid var(--navy-3);border-radius:16px;padding:26px;display:grid;gap:12px}
+  label{font-size:13px;color:var(--soft);font-weight:500}
+  input,select,textarea{width:100%;margin-top:6px;padding:12px 14px;border-radius:10px;border:1px solid var(--navy-3);background:var(--navy);color:#fff;font:inherit;font-size:15px}
+  input::placeholder,textarea::placeholder{color:#6B819E}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+  form .btn{border:none;cursor:pointer;width:100%;margin-top:4px}
+  .note{font-size:12.5px;color:#6B819E}
+
+  footer{padding:40px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+
+  @media (max-width:900px){
+    .hero h1{font-size:40px}
+    .grid3,.deploy{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .why,.cta{grid-template-columns:1fr}
+    .cta{padding:36px}
+    .nav ul{display:none}
+    section{padding:72px 0}
+    .sec-title{font-size:30px}
+  }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Bytewright home">
+      <svg width="34" height="34" viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" rx="56" fill="#16325C"/><text x="138" y="212" text-anchor="middle" font-family="DM Sans, Arial" font-weight="700" font-size="200" fill="#fff">b</text><rect x="196" y="170" width="38" height="38" rx="8" fill="#14B8A6"/></svg>
+      <span>bytewright<span class="dot"></span></span>
+    </a>
+    <ul>
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#deploy">Deployment</a></li>
+      <li><a href="#why">Why Bytewright</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-teal">Talk to us</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">The AI-ready data platform</span>
+    <h1>Building the <em>AI-ready</em> data foundation for modern enterprises.</h1>
+    <p class="lead">One platform to store, query and govern all your data, so it's ready for analytics and AI. It costs a fraction of what you pay today, keeps sensitive data compliant by default, and runs wherever you need it.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn btn-teal">Get a free Cost X-ray</a>
+      <a href="#contact" class="btn btn-ghost">Become a design partner</a>
+    </div>
+    <div class="pills">
+      <span class="pill">Apache Iceberg native</span>
+      <span class="pill">Your cloud, your data center or a sovereign cloud</span>
+      <span class="pill">Compliance built in</span>
+      <span class="pill">Ready for AI and analytics</span>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <h2 class="sec-title">Data platforms were supposed to make things simpler. Instead, the bills keep growing.</h2>
+    <p class="sec-sub">Teams are paying more every quarter, working around compliance rules, and depending on platforms they can't run on their own terms.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Rising, unpredictable costs</h3>
+        <p>Idle clusters, oversized warehouses and repeated full scans quietly inflate your data bill, and the bill is hard to explain to finance.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+        <h3>Compliance pressure</h3>
+        <p>Sensitive data has to stay in-country, be masked for most users, and be fully auditable. Retrofitting that is slow and risky.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg></div>
+        <h3>Lock-in and lack of control</h3>
+        <p>Most platforms only run on a few public clouds, with a control plane you don't own. Running in your own environment isn't an option.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="platform" class="bg-soft">
+  <div class="wrap">
+    <h2 class="sec-title">One platform. Three things it does better.</h2>
+    <p class="sec-sub">A complete lakehouse built on open standards, designed around cost, compliance and control from day one, so your AI and analytics run on clean, governed, trusted data.</p>
+    <div class="grid3">
+      <div class="pillar">
+        <span class="num">01 · COST</span>
+        <h3>A fraction of the bill</h3>
+        <p>Every workload runs on the cheapest engine that meets its speed requirement.</p>
+        <ul>
+          <li>Cost X-ray of your current spend</li>
+          <li>Smart routing across DuckDB, Trino and Spark</li>
+          <li>Idle shutdown and right-sizing</li>
+          <li>Cost by team, job and query</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="num">02 · COMPLIANCE</span>
+        <h3>Compliant by default</h3>
+        <p>Sensitive data is found, protected and audited automatically.</p>
+        <ul>
+          <li>Automatic PII detection</li>
+          <li>Role-based masking</li>
+          <li>Tamper-evident audit logs</li>
+          <li>Audit-ready reports</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="num">03 · CONTROL</span>
+        <h3>Runs where you need it</h3>
+        <p>Deploy in your cloud account, your data center or a sovereign cloud.</p>
+        <ul>
+          <li>Open Apache Iceberg tables</li>
+          <li>Self-hosted control plane option</li>
+          <li>Single sign-on with your identity provider</li>
+          <li>No lock-in, ever</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="sec-title">From scattered data to a governed lakehouse in days.</h2>
+    <div class="steps">
+      <div class="step"><h4>Connect</h4><p>Stream from Postgres, MySQL and files, or read the tables you already have in Iceberg or Delta.</p></div>
+      <div class="step"><h4>Store</h4><p>Data lands as open Iceberg tables in your own object storage. You own every byte.</p></div>
+      <div class="step"><h4>Query</h4><p>Use SQL in the browser or connect your BI tools. Each query is routed to the most efficient engine.</p></div>
+      <div class="step"><h4>Govern</h4><p>Sensitive fields are masked, every access is logged, and costs are tracked per team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="deploy" class="bg-soft">
+  <div class="wrap">
+    <h2 class="sec-title">Your data. Your environment. Your rules.</h2>
+    <p class="sec-sub">Choose how much stays inside your walls, up to and including everything.</p>
+    <div class="deploy">
+      <div class="dep">
+        <span class="tag">Managed</span>
+        <h3>Bytewright Cloud</h3>
+        <p>We run everything for you, in-region. The fastest way to start.</p>
+        <p class="who">For fast-moving teams</p>
+      </div>
+      <div class="dep">
+        <span class="tag">Your cloud</span>
+        <h3>Bring your own cloud</h3>
+        <p>Compute and data run inside your own AWS or Azure account. Your data never leaves it.</p>
+        <p class="who">For fintechs and scale-ups</p>
+      </div>
+      <div class="dep feat">
+        <span class="tag">Self-hosted</span>
+        <h3>Fully private</h3>
+        <p>The entire platform, including the control plane, runs in your data center or a sovereign cloud, and can even run air-gapped. We never see your data.</p>
+        <p class="who">For banks, insurers and the public sector</p>
+      </div>
+    </div>
+    <div class="stack">
+      <span class="chip">Apache Iceberg</span><span class="chip">Trino</span><span class="chip">DuckDB</span><span class="chip">Apache Spark</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">On-prem</span>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap why">
+    <div>
+      <h2 class="sec-title">Built to be on your side of the bill.</h2>
+      <p class="sec-sub">Most platforms make money when you use more compute on their platform. Bytewright is built to lower your total data cost: we run your work on the most efficient engine, wherever it lives, on open tables you own.</p>
+      <p class="sec-sub">Our team has built core lakehouse infrastructure and data platforms that process tens of terabytes a day at global scale.</p>
+    </div>
+    <div class="compare">
+      <table>
+        <thead><tr><th>Capability</th><th>Bytewright</th><th>Typical platform</th></tr></thead>
+        <tbody>
+          <tr><td>Self-hosted control plane</td><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><td>Runs on-prem and on sovereign clouds</td><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><td>Routes work to cheaper engines</td><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><td>PII masking out of the box</td><td class="yes">✓</td><td class="no">Partial</td></tr>
+          <tr><td>Open table format</td><td class="yes">✓</td><td class="no">Varies</td></tr>
+          <tr><td>One predictable bill</td><td class="yes">✓</td><td class="no">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Join our design partner program.</h2>
+        <p>We're working closely with a small group of data teams to shape Bytewright. Design partners get:</p>
+        <ul>
+          <li>A free Cost X-ray of your current data platform</li>
+          <li>Early access and direct input on the roadmap</li>
+          <li>Founding-partner pricing</li>
+        </ul>
+      </div>
+      <form id="lead" onsubmit="return sendLead(event)">
+        <label>Name<input name="name" required placeholder="Your name"></label>
+        <label>Work email<input name="email" type="email" required placeholder="you@company.com"></label>
+        <label>Company<input name="company" required placeholder="Company name"></label>
+        <label>Current data platform
+          <select name="platform">
+            <option>Databricks</option><option>Snowflake</option><option>BigQuery</option>
+            <option>AWS (EMR / Athena / Redshift)</option><option>Microsoft Fabric / Synapse</option>
+            <option>Self-managed / open source</option><option>Other</option>
+          </select>
+        </label>
+        <label>What matters most?
+          <select name="priority"><option>Reducing cost</option><option>Compliance and data control</option><option>Both</option></select>
+        </label>
+        <button class="btn btn-teal" type="submit">Request a Cost X-ray</button>
+        <span class="note">Opens your email app with your details filled in. We reply within one business day.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--ink)">bytewright</strong><span style="color:var(--teal)">.</span> Building the AI-ready data foundation for modern enterprises.</span>
+    <span>© <span id="yr"></span> Bytewright · <a href="mailto:hello@bytewrightdata.com">hello@bytewrightdata.com</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  function sendLead(e){
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = ['Name: '+f.get('name'),'Email: '+f.get('email'),'Company: '+f.get('company'),
+                  'Platform: '+f.get('platform'),'Priority: '+f.get('priority')].join('\n');
+    window.location.href = 'mailto:hello@bytewrightdata.com?subject='+encodeURIComponent('Cost X-ray request: '+f.get('company'))+'&body='+encodeURIComponent(body);
+    return false;
+  }
+</script>
+</body>
+</html>
