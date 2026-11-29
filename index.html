@@ -112,7 +112,19 @@
   input::placeholder,textarea::placeholder{color:#6B819E}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
   form .btn{border:none;cursor:pointer;width:100%;margin-top:4px}
+  [hidden]{display:none!important}
   .note{font-size:12.5px;color:#6B819E}
+  form .btn:disabled{opacity:.6;cursor:wait;transform:none}
+  .err{display:block;margin-top:5px;font-size:12.5px;color:#FCA5A5}
+  .err:empty{display:none}
+  input[aria-invalid="true"]{border-color:#F87171}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .form-msg{font-size:14px;border-radius:10px;padding:12px 14px}
+  .form-msg.bad{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#FECACA}
+  .thanks{background:var(--navy-2);border:1px solid var(--teal);border-radius:16px;padding:32px 26px;text-align:center}
+  .thanks .tick{width:48px;height:48px;border-radius:12px;background:var(--teal);color:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .thanks h3{font-size:22px;margin-bottom:8px}
+  .thanks p{color:var(--soft);font-size:15.5px;margin:0}
 
   footer{padding:40px 0;color:var(--muted);font-size:14px}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
@@ -309,10 +321,11 @@
           <li>Founding-partner pricing</li>
         </ul>
       </div>
-      <form id="lead" onsubmit="return sendLead(event)">
-        <label>Name<input name="name" required placeholder="Your name"></label>
-        <label>Work email<input name="email" type="email" required placeholder="you@company.com"></label>
-        <label>Company<input name="company" required placeholder="Company name"></label>
+      <div>
+      <form id="lead" novalidate>
+        <label>Name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name" aria-describedby="err-name"><span class="err" id="err-name" aria-live="polite"></span></label>
+        <label>Work email<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@company.com" aria-describedby="err-email"><span class="err" id="err-email" aria-live="polite"></span></label>
+        <label>Company<input name="company" required maxlength="150" autocomplete="organization" placeholder="Company name" aria-describedby="err-company"><span class="err" id="err-company" aria-live="polite"></span></label>
         <label>Current data platform
           <select name="platform">
             <option>Databricks</option><option>Snowflake</option><option>BigQuery</option>
@@ -323,9 +336,18 @@
         <label>What matters most?
           <select name="priority"><option>Reducing cost</option><option>Compliance and data control</option><option>Both</option></select>
         </label>
-        <button class="btn btn-teal" type="submit">Request a Cost X-ray</button>
-        <span class="note">Opens your email app with your details filled in. We reply within one business day.</span>
+        <!-- Spam trap: people never see this box, bots fill it in. -->
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-msg bad" id="lead-error" role="alert" hidden></div>
+        <button class="btn btn-teal" type="submit" id="lead-btn">Request a Cost X-ray</button>
+        <span class="note">We reply within one business day.</span>
       </form>
+      <div class="thanks" id="lead-thanks" role="status" tabindex="-1" hidden>
+        <div class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+        <h3>Thank you, we got your request.</h3>
+        <p>We'll email you within one business day to set up your free Cost X-ray.</p>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -339,14 +361,84 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
-  function sendLead(e){
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const body = ['Name: '+f.get('name'),'Email: '+f.get('email'),'Company: '+f.get('company'),
-                  'Platform: '+f.get('platform'),'Priority: '+f.get('priority')].join('\n');
-    window.location.href = 'mailto:hello@bytewrightdata.com?subject='+encodeURIComponent('Cost X-ray request: '+f.get('company'))+'&body='+encodeURIComponent(body);
-    return false;
-  }
+  // ===== GOOGLE FORM SETUP: replace the placeholders below (see founder steps) =====
+  // FORM_ID is the long ID from the form's share link: docs.google.com/forms/d/e/<FORM_ID>/viewform
+  // Each ENTRY value is the "entry.NNNN" number from the form's "Get pre-filled link" URL.
+  const GOOGLE_FORM = {
+    FORM_ID: '1FAIpQLSdW85Y1QxuP7ctAws5mpFqdb3C4RoDzhNt9pEu6rLzn0x8oFQ',
+    ENTRY: {
+      name:     'entry.2038479038',
+      email:    'entry.1843502048',
+      company:  'entry.1236749053',
+      platform: 'entry.1396897623',
+      priority: 'entry.1926961552'
+    }
+  };
+  // ===== END OF SETUP =====
+
+  (function(){
+    const form = document.getElementById('lead');
+    const btn = document.getElementById('lead-btn');
+    const errBox = document.getElementById('lead-error');
+    const thanks = document.getElementById('lead-thanks');
+    const btnText = btn.textContent;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const checks = {
+      name:    v => v ? '' : 'Please enter your name.',
+      email:   v => !v ? 'Please enter your work email.' : (emailRe.test(v) ? '' : 'Please enter a valid email, like you@company.com.'),
+      company: v => v ? '' : 'Please enter your company name.'
+    };
+
+    function checkField(input){
+      const msg = checks[input.name](input.value.trim());
+      document.getElementById('err-' + input.name).textContent = msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+    Object.keys(checks).forEach(n => {
+      const input = form.elements[n];
+      input.addEventListener('blur', () => { if (input.value) checkField(input); });
+      input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') checkField(input); });
+    });
+
+    function showError(msg){ errBox.textContent = msg; errBox.hidden = false; }
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      errBox.hidden = true;
+      let firstBad = null;
+      Object.keys(checks).forEach(n => { if (!checkField(form.elements[n]) && !firstBad) firstBad = form.elements[n]; });
+      if (firstBad){ firstBad.focus(); return; }
+      if (form.elements.botcheck.checked) return; // likely a bot
+
+      const f = new FormData(form);
+      const body = new URLSearchParams();
+      Object.keys(GOOGLE_FORM.ENTRY).forEach(k => body.append(GOOGLE_FORM.ENTRY[k], String(f.get(k) || '').trim()));
+
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const cfg = JSON.stringify(GOOGLE_FORM);
+        if (cfg.indexOf('REPLACE_WITH') !== -1) throw new Error('Google Form IDs are not set yet.');
+        // Google Forms does not allow the page to read its reply (no CORS), so we send with
+        // mode 'no-cors'. A network failure still throws; a saved entry cannot be confirmed here.
+        await fetch('https://docs.google.com/forms/d/e/' + GOOGLE_FORM.FORM_ID + '/formResponse', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+          body: body.toString()
+        });
+        form.reset();
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.focus();
+      } catch (err) {
+        console.error('Form send failed:', err);
+        showError("Sorry, we couldn't send your request. Please try again, or email us at hello@bytewrightdata.com.");
+      } finally {
+        btn.disabled = false; btn.textContent = btnText;
+      }
+    });
+  })();
 </script>
 </body>
 </html>
