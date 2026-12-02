@@ -126,6 +126,15 @@
   .thanks h3{font-size:22px;margin-bottom:8px}
   .thanks p{color:var(--soft);font-size:15.5px;margin:0}
 
+  /* Try Bytewright (15-day trial) */
+  #try .cta{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%)}
+  #try .days{display:inline-block;background:var(--teal);color:var(--navy);font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:14px;letter-spacing:.02em}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft);line-height:1.45}
+  .consent input{width:auto;margin:3px 0 0;flex:none;accent-color:var(--teal)}
+  .consent a{color:var(--teal);text-decoration:underline}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:600px){.two{grid-template-columns:1fr}}
+
   footer{padding:40px 0;color:var(--muted);font-size:14px}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 
@@ -156,7 +165,7 @@
       <li><a href="#deploy">Deployment</a></li>
       <li><a href="#why">Why Bytewright</a></li>
     </ul>
-    <a href="#contact" class="btn btn-teal">Talk to us</a>
+    <a href="#try" class="btn btn-teal">Try it free</a>
   </div>
 </header>
 
@@ -166,8 +175,8 @@
     <h1>Building the <em>AI-ready</em> data foundation for modern enterprises.</h1>
     <p class="lead">One platform to store, query and govern all your data, so it's ready for analytics and AI. It costs a fraction of what you pay today, keeps sensitive data compliant by default, and runs wherever you need it.</p>
     <div class="ctas">
-      <a href="#contact" class="btn btn-teal">Get a free Cost X-ray</a>
-      <a href="#contact" class="btn btn-ghost">Become a design partner</a>
+      <a href="#try" class="btn btn-teal">Try it free for 15 days</a>
+      <a href="#contact" class="btn btn-ghost">Get a free Cost X-ray</a>
     </div>
     <div class="pills">
       <span class="pill">Apache Iceberg native</span>
@@ -309,6 +318,55 @@
   </div>
 </section>
 
+<section id="try">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <span class="days">15-DAY FREE TRIAL</span>
+        <h2>Try Bytewright on your own data.</h2>
+        <p>A full workspace for 15 days. Your data stays in your cloud: a small AI agent runs next to it, and only table names and counts reach us.</p>
+        <ul>
+          <li>SQL editor, notebooks and dashboards on your data</li>
+          <li>Personal data found and masked for each role</li>
+          <li>DPDP X-ray and Cost X-ray reports</li>
+          <li>Jobs, pipelines and materialized views</li>
+          <li>No card needed. We set it up with you.</li>
+        </ul>
+      </div>
+      <div>
+      <form id="trial" novalidate>
+        <div class="two">
+          <label>Name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name"><span class="err" id="terr-name" aria-live="polite"></span></label>
+          <label>Phone<input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="+91 98xxx xxxxx"><span class="err" id="terr-phone" aria-live="polite"></span></label>
+        </div>
+        <label>Work email<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@company.com"><span class="err" id="terr-email" aria-live="polite"></span></label>
+        <div class="two">
+          <label>Company<input name="company" required maxlength="120" autocomplete="organization" placeholder="Company name"><span class="err" id="terr-company" aria-live="polite"></span></label>
+          <label>Your role
+            <select name="role"><option>Data / analytics lead</option><option>CTO / engineering</option><option>CIO / CDO</option><option>Compliance / risk</option><option>Finance</option><option>Other</option></select>
+          </label>
+        </div>
+        <label>What do you want to try first?
+          <select name="interest"><option>Everything</option><option>SQL and notebooks on our data</option><option>DPDP X-ray (personal data)</option><option>Cost X-ray (our data bill)</option><option>Dashboards</option></select>
+        </label>
+        <label class="consent"><input type="checkbox" name="consent" required>
+          <span>Bytewright may use these details to set up my trial and contact me about it. We keep them only for that, and delete them when you ask: write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.</span></label>
+        <span class="err" id="terr-consent" aria-live="polite"></span>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-msg bad" id="trial-error" role="alert" hidden></div>
+        <button class="btn btn-teal" type="submit" id="trial-btn">Request my 15-day trial</button>
+        <span class="note">We review each request and email you a link to set up your workspace, usually within one business day.</span>
+      </form>
+      <div class="thanks" id="trial-thanks" role="status" tabindex="-1" hidden>
+        <div class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+        <h3>Thank you, we got your request.</h3>
+        <p>We'll email you a link to set up your Bytewright workspace, usually within one business day.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="cta">
@@ -360,6 +418,42 @@
 </footer>
 
 <script>
+  // 15-day trial requests go to Bytewright's console for review (no customer data: who to contact, nothing else)
+  (function(){
+    const API = 'https://app.bytewrightdata.com/api/v1/trial-requests';
+    const form = document.getElementById('trial'), btn = document.getElementById('trial-btn');
+    const bad = document.getElementById('trial-error'), thanks = document.getElementById('trial-thanks'), label = btn.textContent;
+    const free = /@(gmail|yahoo|hotmail|outlook|live|icloud|rediffmail|proton|protonmail|aol|zoho)\./i;
+    const checks = {
+      name: v => v ? '' : 'Please enter your name.',
+      phone: v => /^\+?[0-9][0-9 \-]{6,18}[0-9]$/.test(v) ? '' : 'Please enter a phone number.',
+      email: v => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid work email.' : (free.test(v) ? 'Please use your work email.' : ''),
+      company: v => v ? '' : 'Please enter your company name.'
+    };
+    function check(n){ const i = form.elements[n], m = checks[n](i.value.trim());
+      document.getElementById('terr-' + n).textContent = m; i.setAttribute('aria-invalid', m ? 'true' : 'false'); return !m; }
+    Object.keys(checks).forEach(n => form.elements[n].addEventListener('blur', () => { if (form.elements[n].value) check(n); }));
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); bad.hidden = true;
+      let ok = Object.keys(checks).map(check).every(Boolean);
+      const consent = form.elements.consent.checked;
+      document.getElementById('terr-consent').textContent = consent ? '' : 'Please tick this box so we can contact you.';
+      if (!ok || !consent) return;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      const d = Object.fromEntries(['name','phone','email','company','role','interest','website'].map(n => [n, form.elements[n].value.trim()]));
+      d.consent = true;
+      try {
+        const r = await fetch(API, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d)});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Something went wrong.');
+        form.hidden = true; thanks.hidden = false; thanks.focus();
+      } catch (err) {
+        bad.textContent = (err.message === 'Failed to fetch' ? "We couldn't send your request." : err.message) + ' You can also write to help@bytewrightdata.com.';
+        bad.hidden = false;
+      } finally { btn.disabled = false; btn.textContent = label; }
+    });
+  })();
+
   document.getElementById('yr').textContent = new Date().getFullYear();
   // ===== GOOGLE FORM SETUP: replace the placeholders below (see founder steps) =====
   // FORM_ID is the long ID from the form's share link: docs.google.com/forms/d/e/<FORM_ID>/viewform
