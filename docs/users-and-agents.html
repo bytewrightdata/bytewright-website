@@ -130,8 +130,12 @@
 <tr><td>Results address</td><td>Where your browser fetches results from, for example <code>http://localhost:8091</code></td></tr>
 </table></div>
 <h3>Connect an agent</h3>
-<p>Click <b>Create a registration code</b>. The code works once and has an expiry time shown next to it. Use it when you start the agent: <a href="install.html">Connect your machine</a> has the steps.</p>
-<p>After the first start the agent has its own secret key, kept on your machine. The code is not needed again.</p>
+<p>Click <b>Create a registration code</b>. A box shows one install command with the code already in it, for Linux and macOS or for Windows. Copy it and run it on the machine where your data lives. The box changes to "✓ Agent online" when it is done. <a href="install.html">Connect your machine</a> has the steps.</p>
+<ul>
+  <li><b>The code works once</b> and expires after 24 hours. Its expiry time is shown in the box.</li>
+  <li><b>After the first start</b> the agent has its own secret key, kept on your machine. The code is not needed again.</li>
+  <li><b>If your plan ends,</b> the agent switches itself off and serves no data. It switches back on by itself after an upgrade. Nothing is deleted.</li>
+</ul>
 
 <h2>Dashboards (BI tool)</h2>
 <p>Click <b>Create a BI token</b> to make the token that lets Superset on your side ask Bytewright for data. Superset uses it to list tables and to run each chart's query as the person who is looking, masked for their role.</p>
@@ -139,7 +143,7 @@
   <li><b>Copy it when it is shown.</b> It is not shown again.</li>
   <li><b>A new token replaces the old one.</b> If you make a new one, update Superset's settings, or dashboards stop loading.</li>
 </ul>
-<p>The standard install uses this token for you. See <a href="install.html">Connect your machine</a>.</p>
+<p>The install command creates this token for you, so you only need this button if you set Superset up by hand.</p>
 
 <h2>Good to know</h2>
 <ul>

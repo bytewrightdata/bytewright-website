@@ -91,14 +91,14 @@
 <h2>Before you start</h2>
 <ul>
   <li><b>A sign-in.</b> Bytewright sends your admin a link to set a password. Sign in at <a href="https://app.bytewrightdata.com">app.bytewrightdata.com</a>.</li>
-  <li><b>A machine with Docker</b> for the AI agent. For a trial, your own laptop is fine.</li>
+  <li><b>A machine</b> for the AI agent. For a trial, your own laptop is fine. The install command sets up Docker if it is missing.</li>
   <li><b>Some data.</b> A CSV or Parquet file is enough. No data handy? Use the made-up loan files from <a href="loan-example.html">the loan example</a>.</li>
 </ul>
 
 <h2>The five steps</h2>
 <ol class="steps">
 <li><b>Connect your machine</b> (admin, about 10 minutes)<br>
-  Start the Bytewright AI agent on your side. Until an agent is online, nothing can run, because the agent is what touches your data.
+  Copy one command from the web app and run it on your machine. It starts the Bytewright AI agent there. Until an agent is online, nothing can run, because the agent is what touches your data.
   <br>Guide: <a href="install.html">Connect your machine</a>. The step is ticked when an agent has connected.</li>
 <li><b>Add your first table</b> (admin, 2 minutes)<br>
   Open <b>Lakehouse</b>, choose a CSV or Parquet file, give the table a name such as <code>raw_loans</code> and click <b>Upload</b>. The file goes from your browser to your agent, not to Bytewright's cloud.
