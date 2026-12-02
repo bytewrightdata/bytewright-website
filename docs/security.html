@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What leaves your network · Bytewright docs</title>
+<meta name="description" content="A plain list of what Bytewright&#x27;s cloud sees and what it never sees. Written for security and compliance teams who need to approve a trial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html" class=on>What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html" class=on>What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>What leaves your network</h1>
+<p class="lead">A plain list of what Bytewright's cloud sees and what it never sees. Written for security and compliance teams who need to approve a trial.</p>
+<h2>The short answer</h2>
+<p>Your rows stay on your side. Bytewright's cloud sees the <b>shape</b> of your data (names and counts) and the <b>logic</b> you write (queries, jobs, notebooks). It does not receive the values inside your tables, the files you upload, or the results of your queries.</p>
+
+<div class="two">
+  <div><h3>Bytewright's cloud does see</h3>
+    <ul>
+      <li>Table and column names, column types</li>
+      <li>Row counts and table sizes</li>
+      <li>Which columns look like personal data (a label, decided from counts taken on your side)</li>
+      <li>The text of your SQL, with typed values replaced by <code>$1</code>, <code>$2</code></li>
+      <li>Job steps, view definitions and notebook code you save</li>
+      <li>Users' emails, names, roles and sign-in times</li>
+      <li>For each run: status, row count and time taken</li>
+      <li>A billing export, only while a Cost X-ray is being made</li>
+    </ul></div>
+  <div class="dark"><h3>Bytewright's cloud never sees</h3>
+    <ul>
+      <li>The rows in your tables</li>
+      <li>Query results</li>
+      <li>Values you type in comparisons, such as a mobile number or a city</li>
+      <li>Files you upload as tables</li>
+      <li>Notebook outputs: tables, charts, printed text</li>
+      <li>The data behind dashboard charts</li>
+      <li>Database passwords and connection strings</li>
+    </ul></div>
+</div>
+
+<h2>How a query travels</h2>
+<ol class="steps">
+<li><b>In your browser.</b> You type <code>SELECT customer_name, mobile FROM customers WHERE city = 'Pune'</code>. Before anything is sent, the page replaces <code>'Pune'</code> with <code>$1</code> and keeps the real value in the browser.</li>
+<li><b>In Bytewright's cloud.</b> The query with <code>$1</code> is checked against your role. For an analyst, the columns that hold personal data are rewritten to their masked form. The result is signed as a short-lived ticket.</li>
+<li><b>In your network.</b> Your browser takes the ticket and the real value to your AI agent. The agent checks the signature and runs the query on your data.</li>
+<li><b>Back to your browser.</b> The rows go from the agent to your browser. The agent tells Bytewright's cloud only how many rows there were and how long it took.</li>
+</ol>
+<p>Under every result in the SQL editor there is a link, <b>What Bytewright's cloud saw</b>, that shows the exact text that left your browser.</p>
+<div class="box warn"><b>One thing to know about typed values</b>
+<p>Values in comparisons (<code>=</code>, <code>&lt;</code>, <code>LIKE</code>, <code>IN</code>, <code>BETWEEN</code>), long numbers and dates are replaced. Other constants, such as a format string given to a function, stay in the SQL because the engine needs them. Comments are removed. Do not paste personal data into a job step, a view definition or a notebook cell: those are saved as code.</p></div>
+
+<h2>Feature by feature</h2>
+<div class="tw"><table>
+<tr><th>Feature</th><th>What goes to Bytewright's cloud</th><th>What stays on your side</th></tr>
+<tr><td>Upload a file</td><td>The table's name and the file's size</td><td>The file. It goes from your browser to your agent.</td></tr>
+<tr><td>Import from a database</td><td>The <b>name</b> of an environment variable, such as <code>BW_CONN_CORE</code></td><td>The connection string and password, and all the rows</td></tr>
+<tr><td>Catalog and personal-data labels</td><td>Names, types, counts, and a label per column</td><td>The values that were looked at to decide the label</td></tr>
+<tr><td>SQL editor</td><td>Query text with placeholders</td><td>Typed values and all results</td></tr>
+<tr><td>Ask Bytewright</td><td>Your question; the AI model is given table and column names</td><td>All data. The model never sees a row.</td></tr>
+<tr><td>Notebooks</td><td>The code in the cells (saved so you can reopen it)</td><td>Every output. Outputs are not saved anywhere.</td></tr>
+<tr><td>Dashboards</td><td>Queries from Superset, as for the SQL editor</td><td>Superset itself, and chart data</td></tr>
+<tr><td>Jobs and materialized views</td><td>Step and view definitions; status, row counts, timings</td><td>The tables they build</td></tr>
+<tr><td>DPDP X-ray</td><td>Counts per table and column; who ran unmasked queries</td><td>The personal data itself</td></tr>
+<tr><td>Cost X-ray</td><td>The billing export you upload. It is read once to make the report and then deleted.</td><td>Billing exports hold costs and usage, not customer data</td></tr>
+<tr><td>Audit log</td><td>Who did what and when, with table and column names</td><td>No data values and no query text are kept in the log</td></tr>
+</table></div>
+
+<h2>Network</h2>
+<ul>
+  <li><b>Outbound only.</b> The AI agent connects out to <code>app.bytewrightdata.com</code> on port 443. Bytewright's cloud never opens a connection into your network.</li>
+  <li><b>Browser to agent.</b> Your users' browsers talk to the agent directly, inside your network. The agent accepts requests only from the Bytewright web app's address, and only with a ticket signed for that exact query.</li>
+  <li><b>Encryption.</b> Everything to and from Bytewright's cloud uses HTTPS.</li>
+</ul>
+
+<h2>Who can see what, inside your company</h2>
+<div class="tw"><table>
+<tr><th>Role</th><th>Personal data in results</th><th>Audit log</th><th>Can change tables, jobs, users</th></tr>
+<tr><td>analyst</td><td>Masked</td><td>Own entries</td><td>No</td></tr>
+<tr><td>compliance</td><td>Shown in full, and each time is logged</td><td>Everyone's entries</td><td>No</td></tr>
+<tr><td>admin</td><td>Shown in full, and each time is logged</td><td>Everyone's entries</td><td>Yes</td></tr>
+</table></div>
+
+<h2>The audit log cannot be quietly changed</h2>
+<p>Each entry carries a fingerprint of the entry before it. If someone changes or deletes an old entry, the chain no longer adds up and the <a href="audit-log.html">Audit log</a> page shows "hash chain BROKEN".</p>
+
+<h2>If you stop using Bytewright</h2>
+<p>Your tables are files in your own storage, in open formats. Stop the agent and they are still there, readable by other tools. When a trial ends, nothing on your side is deleted. See <a href="trial-limits.html">Trial limits</a>.</p>
+
+<div class="box"><b>Questions from your security team?</b>
+<p>Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>. We are glad to go through the design on a call.</p></div>
+</article>
+<div class="pn"><a href="loan-example.html"><small>Previous</small>The loan example</a><a class="nx" href="lakehouse.html"><small>Next</small>Lakehouse</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

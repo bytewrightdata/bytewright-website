@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboards · Bytewright docs</title>
+<meta name="description" content="Charts and dashboards on your tables, built with Apache Superset. Superset runs on your side and is shown inside the Bytewright web app, already signed in as you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html" class=on>Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html" class=on>Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Dashboards</h1>
+<p class="lead">Charts and dashboards on your tables, built with Apache Superset. Superset runs on your side and is shown inside the Bytewright web app, already signed in as you.</p>
+<figure><img src="img/dashboards.png" alt="The Loan portfolio overview dashboard: headline numbers, outstanding by city, lateness pie, collections by month">
+<figcaption>"Loan portfolio overview" from the loan example.</figcaption></figure>
+
+<h2>What it is</h2>
+<p>Apache Superset is a well-known open-source tool for charts and dashboards. Bytewright starts it for you next to your AI agent and connects it to your tables. You open it from the <b>Dashboards</b> page. There is no second password.</p>
+
+<h2>How it works</h2>
+<ul>
+  <li><b>Superset runs in your network.</b> Chart data goes from your agent to Superset to your browser. It does not pass through Bytewright's cloud.</li>
+  <li><b>Every chart asks Bytewright.</b> When a chart loads, Superset sends its query through the same path as the SQL editor, as the person who is looking. So the same dashboard shows masked values to an analyst and full values to compliance.</li>
+  <li><b>One sign-in.</b> When you open the page, Bytewright signs you in to Superset with a one-minute ticket.</li>
+</ul>
+
+<h2>Open a dashboard</h2>
+<ol class="steps">
+<li>Click <b>Dashboards</b> in the menu. Superset's list of dashboards appears inside the page.</li>
+<li>Click a dashboard's name.</li>
+</ol>
+
+<h2>Make a chart from a table or view</h2>
+<p>All of this happens inside the Superset frame, using Superset's own menus.</p>
+<ol class="steps">
+<li><b>Add the table as a dataset.</b> Go to <b>Datasets</b>, click <b>+ Dataset</b>, choose database <b>Bytewright</b>, schema <b>main</b>, and pick the table, for example <code>mart_loan_book_by_city</code>. Click <b>Create dataset and create chart</b>.</li>
+<li><b>Pick a chart type,</b> for example Bar chart.</li>
+<li><b>Fill in the chart.</b> For a bar chart: X-axis <code>city</code>, Metric <code>SUM(outstanding)</code>. Click <b>Update chart</b> to see it.</li>
+<li><b>Save.</b> Click <b>Save</b>, give the chart a name, and choose a dashboard to add it to (or type a new dashboard name).</li>
+</ol>
+<div class="box"><b>Chart the views, not the big tables</b>
+<p>A dashboard reloads its charts every time someone opens it. Point charts at <a href="materialized-views.html">materialized views</a> such as <code>mart_loan_book_by_city</code> (8 rows) instead of <code>loans</code> joined to <code>customers</code>. The dashboard is faster, and each load costs less.</p></div>
+
+<h3>Loan example</h3>
+<div class="tw"><table>
+<tr><th>Chart</th><th>Type</th><th>Reads</th></tr>
+<tr><td>Outstanding loan book (₹), Number of loans, Loans over 90 days late (NPA), Average interest rate</td><td>Big number</td><td><code>loans</code></td></tr>
+<tr><td>Outstanding by city (₹)</td><td>Bar</td><td><code>mart_loan_book_by_city</code></td></tr>
+<tr><td>Loans by how late they are</td><td>Pie</td><td><code>mart_overdue_by_product</code></td></tr>
+<tr><td>Collections each month (₹)</td><td>Stacked bar</td><td><code>mart_collections_by_month</code></td></tr>
+<tr><td>City risk ranking</td><td>Table</td><td><code>mart_city_risk_ranking</code></td></tr>
+<tr><td>Overdue customers to call</td><td>Table</td><td><code>loans</code> joined to <code>customers</code></td></tr>
+</table></div>
+<p>The last chart lists names and mobile numbers. Opened by an analyst, those two columns are masked. Opened by an admin or compliance user, they are full, and the Audit log records it.</p>
+
+<h2>If the page says "Dashboards aren't connected yet"</h2>
+<p>Superset is not running, or the agent does not know where it is. The standard install starts it for you; give it two minutes after the first start. If it still does not appear, see the troubleshooting table in <a href="install.html">Connect your machine</a>.</p>
+
+<h2>Good to know</h2>
+<ul>
+  <li><b>Queries from dashboards count</b> toward your daily queries, and appear in the <a href="audit-log.html">Audit log</a> and <a href="cost-dashboard.html">Cost dashboard</a>.</li>
+  <li><b>Dashboards are stored on your side,</b> in Superset. Removing the install with <code>--reset</code> removes them too.</li>
+  <li><b>Superset has many more features</b> (filters, SQL Lab, alerts). Its own documentation is at <a href="https://superset.apache.org/docs/intro" target="_blank" rel="noopener">superset.apache.org</a>.</li>
+</ul>
+</article>
+<div class="pn"><a href="notebooks.html"><small>Previous</small>Notebooks</a><a class="nx" href="jobs.html"><small>Next</small>Jobs</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Bytewright · Bytewright docs</title>
+<meta name="description" content="Ask a question in plain English. Bytewright writes the SQL, runs it on your side, and shows you both the answer and the query it wrote.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html" class=on>Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html" class=on>Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Ask Bytewright</h1>
+<p class="lead">Ask a question in plain English. Bytewright writes the SQL, runs it on your side, and shows you both the answer and the query it wrote.</p>
+<div class="box warn"><b>Being switched on workspace by workspace</b>
+<p>If the menu shows <b>soon</b> next to Ask Bytewright, it is not on for your workspace yet. Everything else works without it. Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a> if you would like it for your trial.</p></div>
+
+<h2>What it is</h2>
+<p>A way for people who do not write SQL to get answers from the data, and a fast start for people who do. You type a question such as "How many active loans are there in each city?" and get a table back.</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>You ask.</b> Type the question and click <b>Ask</b> (or press Enter).</li>
+<li><b>An AI model writes SQL.</b> The model is given your question and the names of your tables and columns. It is not given any rows.</li>
+<li><b>The SQL runs like any other query.</b> It goes through the same checks as the <a href="sql-editor.html">SQL editor</a>: your role decides what is masked, your AI agent runs it, and the rows come straight to your browser.</li>
+<li><b>You see the answer and the SQL.</b> A short explanation, the query under "SQL written by …", and the result table.</li>
+</ol>
+<div class="box priv"><b>What the model sees</b>
+<p>Your question, and table and column names. Never your data. The answer is worked out on your side by running the SQL, not by the model.</p></div>
+
+<h3>Loan example</h3>
+<div class="tw"><table>
+<tr><th>You ask</th><th>Bytewright writes</th></tr>
+<tr><td>Which city has the highest share of overdue loans?</td><td><code>SELECT city, overdue_percent FROM mart_city_risk_ranking ORDER BY overdue_percent DESC LIMIT 1</code></td></tr>
+<tr><td>How much did we collect each month for gold loans?</td><td><code>SELECT month, collected FROM mart_collections_by_month WHERE product = 'gold' ORDER BY month</code></td></tr>
+<tr><td>Show the ten biggest overdue loans with the customer's name</td><td>A join of <code>loans</code> and <code>customers</code>. For an analyst, the name comes back masked.</td></tr>
+</table></div>
+<p>The exact SQL can differ from run to run. That is why it is always shown.</p>
+
+<h2>Tips for good answers</h2>
+<ul>
+  <li><b>Use the words in your column names.</b> "outstanding", "days past due", "city" work better than loose words like "exposure".</li>
+  <li><b>Say the shape you want.</b> "by city", "each month", "top ten".</li>
+  <li><b>Always read the SQL.</b> A model can misread a question. If the query is close but not right, click <b>Open in the SQL editor</b> and fix it there.</li>
+  <li><b>Good table and column names help.</b> <code>days_past_due</code> is understood. <code>dpd_x1</code> is not.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+  <li><b>It counts as a query.</b> Each question uses one of your daily queries.</li>
+  <li><b>It only reads.</b> Ask Bytewright writes SELECT queries. It cannot change your tables.</li>
+  <li><b>Masking still applies.</b> An analyst cannot get unmasked personal data by asking nicely.</li>
+  <li><b>It is logged.</b> The <a href="audit-log.html">Audit log</a> shows "asked in English" with the user and time, not the question's text.</li>
+</ul>
+</article>
+<div class="pn"><a href="sql-editor.html"><small>Previous</small>SQL editor</a><a class="nx" href="notebooks.html"><small>Next</small>Notebooks</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

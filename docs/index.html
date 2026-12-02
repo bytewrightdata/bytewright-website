@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bytewright docs · Bytewright docs</title>
+<meta name="description" content="What each part of Bytewright does, how it works, and how to use it. Every guide uses the same small example: a lending company&#x27;s loan book.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html" class=on>Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html" class=on>Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Bytewright docs</h1>
+<p class="lead">What each part of Bytewright does, how it works, and how to use it. Every guide uses the same small example: a lending company's loan book.</p>
+<h2>What Bytewright is</h2>
+<p>Bytewright is a data platform for companies that hold sensitive data. You keep your data in your own cloud or on your own machine. Bytewright gives you the tools on top of it: tables, SQL, notebooks, dashboards, scheduled jobs, a personal-data scan and cost reports.</p>
+
+<h2>How it is built: two halves</h2>
+<div class="two">
+  <div class="dark"><h3>Bytewright's cloud</h3>
+    <ul><li>The web app you sign in to</li><li>Users, roles and the plan</li><li>Table and column names, row counts</li><li>Job, view and notebook definitions</li><li>The audit log</li></ul></div>
+  <div><h3>Your side (your cloud or laptop)</h3>
+    <ul><li>Your data: every row and every file</li><li>The Bytewright <b>AI agent</b>, which runs the work</li><li>Python for notebooks</li><li>Apache Superset for dashboards</li></ul></div>
+</div>
+<p>When you run a query, Bytewright's cloud checks it and signs it. Your AI agent runs it next to your data. The rows go from the agent straight to your browser. They never pass through Bytewright's cloud. <a href="security.html">What leaves your network</a> has the full list.</p>
+
+<h2>Start here</h2>
+<div class="cards">
+  <a href="getting-started.html"><b>Getting started</b><span>Five steps, about 30 minutes, from sign-in to your first pipeline.</span></a>
+  <a href="install.html"><b>Connect your machine</b><span>Start the AI agent on your side. The one step that needs a terminal.</span></a>
+  <a href="loan-example.html"><b>The loan example</b><span>The tables, job, views, notebook and dashboard used in every guide.</span></a>
+  <a href="security.html"><b>What leaves your network</b><span>For your security and compliance team.</span></a>
+</div>
+
+<h2>Guides by menu</h2>
+<p>The guides follow the menu on the left of the web app. Each screen in the app has a <b>? Help</b> link that opens its guide.</p>
+<div class="tw"><table>
+<tr><th>Menu</th><th>Page</th><th>What you do there</th></tr>
+<tr><td>Data</td><td><a href="lakehouse.html">Lakehouse</a></td><td>See all tables from raw to business-ready. Upload a file or import from a database.</td></tr>
+<tr><td></td><td><a href="catalog.html">Catalog</a></td><td>Look up a table's columns, types and which ones hold personal data.</td></tr>
+<tr><td>Analyze</td><td><a href="sql-editor.html">SQL editor</a></td><td>Run a query. Personal data is masked by role.</td></tr>
+<tr><td></td><td><a href="ask-bytewright.html">Ask Bytewright</a></td><td>Ask in plain English and get SQL and an answer.</td></tr>
+<tr><td></td><td><a href="notebooks.html">Notebooks</a></td><td>Mix SQL, Python and notes. Schedule a notebook as a job.</td></tr>
+<tr><td></td><td><a href="dashboards.html">Dashboards</a></td><td>Build charts on your tables with Apache Superset.</td></tr>
+<tr><td>Pipelines</td><td><a href="jobs.html">Jobs</a></td><td>Build tables, check data and run notebooks on a schedule.</td></tr>
+<tr><td>Views</td><td><a href="materialized-views.html">Materialized views</a></td><td>Summary tables that refresh themselves when their source changes.</td></tr>
+<tr><td></td><td><a href="graph-view.html">Graph View</a></td><td>See a job run step by step, and how tables feed each other.</td></tr>
+<tr><td>Govern</td><td><a href="dpdp-xray.html">DPDP X-ray</a></td><td>Find personal data and the gaps to close for the DPDP Act.</td></tr>
+<tr><td></td><td><a href="audit-log.html">Audit log</a></td><td>Who did what and when, in a log that cannot be quietly changed.</td></tr>
+<tr><td>Cost</td><td><a href="cost-dashboard.html">Cost dashboard</a></td><td>What your queries cost, by team, person and engine.</td></tr>
+<tr><td></td><td><a href="cost-xray.html">Cost X-ray</a></td><td>Upload a bill from Databricks, Snowflake, AWS or BigQuery and see where money is wasted.</td></tr>
+<tr><td>Workspace</td><td><a href="users-and-agents.html">Users and AI agents</a></td><td>Add people, set roles, connect an AI agent.</td></tr>
+<tr><td></td><td><a href="plan-and-settings.html">Plan and settings</a></td><td>Your plan, what is used, how to ask for an upgrade.</td></tr>
+</table></div>
+
+<h2>Words used in these guides</h2>
+<div class="tw"><table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>Workspace</td><td>Your company's space in Bytewright: its users, tables, jobs and settings.</td></tr>
+<tr><td>AI agent</td><td>The small Bytewright program that runs on your side, next to your data. It does the work and sends only counts and timings back.</td></tr>
+<tr><td>Bytewright's cloud</td><td>The service at app.bytewrightdata.com. It holds the logic, never your rows.</td></tr>
+<tr><td>Personal data</td><td>Data about a person: name, mobile, email, PAN, Aadhaar, date of birth, address, card or account number.</td></tr>
+<tr><td>Masked</td><td>Shown with most characters hidden, for example <code>XXXXXX4821</code> for a mobile number.</td></tr>
+<tr><td>Role</td><td>What a user may do and see: <b>admin</b>, <b>analyst</b> or <b>compliance</b>.</td></tr>
+</table></div>
+</article>
+<div class="pn"><span></span><a class="nx" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

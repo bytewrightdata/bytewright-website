@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog · Bytewright docs</title>
+<meta name="description" content="The Catalog is the list of every table and its columns. Use it to look up what a table holds, what type each column is, and which columns are personal data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html" class=on>Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html" class=on>Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Catalog</h1>
+<p class="lead">The Catalog is the list of every table and its columns. Use it to look up what a table holds, what type each column is, and which columns are personal data.</p>
+<figure><img src="img/catalog.png" alt="The Catalog page with the customers table open, showing six columns labelled as personal data">
+<figcaption>The <code>customers</code> table: ten columns, six labelled as personal data.</figcaption></figure>
+
+<h2>What it is</h2>
+<p>A catalog is an index of your data. It answers "what tables do we have, and what is in them?" without anyone opening the data itself. Analysts use it to write queries. Compliance uses it to see where personal data sits.</p>
+
+<h2>How to use it</h2>
+<ol class="steps">
+<li>Open <b>Catalog</b>. The left side lists every table by name.</li>
+<li>Click a table. The right side shows its row count and a list of columns with their types.</li>
+<li>Read the <b>Personal data</b> column. An empty cell means the column is not personal data. Otherwise it names the kind: name, mobile, email, pan, aadhaar, date of birth and so on.</li>
+</ol>
+
+<h2>How columns get their labels</h2>
+<p>You do not label columns by hand. When a table arrives, your AI agent looks at it on your side and sends back counts, for example "this column has 400 values and 400 of them look like a PAN". Bytewright's cloud turns those counts into a label.</p>
+<div class="tw"><table>
+<tr><th>Kind</th><th>How it is recognised</th></tr>
+<tr><td>Aadhaar</td><td>12 digits that pass the Aadhaar checksum</td></tr>
+<tr><td>PAN</td><td>The PAN pattern: five letters, four digits, one letter</td></tr>
+<tr><td>Mobile</td><td>Indian mobile number pattern</td></tr>
+<tr><td>Email</td><td>Email address pattern</td></tr>
+<tr><td>Card number</td><td>13 to 19 digits that pass the card checksum</td></tr>
+<tr><td>Bank account, IFSC</td><td>Account and IFSC patterns</td></tr>
+<tr><td>Name, address, date of birth</td><td>By the column's name, for example <code>customer_name</code> or <code>date_of_birth</code></td></tr>
+</table></div>
+<div class="box priv"><b>What leaves your network</b>
+<p>Only names, types and counts. The values that were checked stay on your side.</p></div>
+
+<h2>What the labels do</h2>
+<ul>
+  <li><b>Masking.</b> A labelled column is masked in every result for analysts: in the SQL editor, notebooks and dashboards. See <a href="sql-editor.html">SQL editor</a>.</li>
+  <li><b>DPDP X-ray.</b> The scan counts labelled columns and rows to show where personal data sits. See <a href="dpdp-xray.html">DPDP X-ray</a>.</li>
+  <li><b>Audit.</b> When an admin or compliance user sees a labelled column unmasked, the <a href="audit-log.html">Audit log</a> records it.</li>
+</ul>
+
+<h3>Loan example</h3>
+<p>Open <code>customers</code>. Six of its ten columns are labelled: <code>customer_name</code>, <code>mobile</code>, <code>email</code>, <code>pan</code>, <code>aadhaar</code> and <code>date_of_birth</code>. The columns <code>city</code>, <code>state</code> and <code>kyc_status</code> are not, so an analyst can still group customers by city.</p>
+<p>The labels follow the data. <code>customers</code> is built from <code>raw_customers</code> by a job, and it has the same six labels without anyone setting them.</p>
+
+<h2>Good to know</h2>
+<ul>
+  <li><b>An empty Catalog</b> means your AI agent has not sent its list yet. Check it is online on the Overview page.</li>
+  <li><b>New tables</b> take a few seconds to appear after an upload or a job.</li>
+  <li><b>A label looks wrong?</b> Tell us at <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>. Correcting labels by hand is not in the app yet.</li>
+</ul>
+</article>
+<div class="pn"><a href="lakehouse.html"><small>Previous</small>Lakehouse</a><a class="nx" href="sql-editor.html"><small>Next</small>SQL editor</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

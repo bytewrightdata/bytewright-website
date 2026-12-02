@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Users and AI agents · Bytewright docs</title>
+<meta name="description" content="Where an admin adds people, gives each one a role, and connects the AI agent and the dashboards. Only admins see this page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html" class=on>Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html" class=on>Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Users and AI agents</h1>
+<p class="lead">Where an admin adds people, gives each one a role, and connects the AI agent and the dashboards. Only admins see this page.</p>
+<figure><img src="img/users.png" alt="The Users and AI agents page: the agent, the BI token card and the list of users">
+<figcaption>Users &amp; AI agents, at the bottom of the menu for admins.</figcaption></figure>
+
+<h2>Users and roles</h2>
+<p>Every user has one role. The role decides what they can change and whether they see personal data in full.</p>
+<div class="tw"><table>
+<tr><th>Role</th><th>For</th><th>Personal data</th><th>Can change</th><th>Audit log and cost</th></tr>
+<tr><td><b>analyst</b></td><td>People who query and chart the data</td><td>Masked</td><td>Their own notebooks; jobs that only read</td><td>Their own</td></tr>
+<tr><td><b>compliance</b></td><td>Risk, audit and data-protection staff</td><td>In full (each time is logged)</td><td>Their own notebooks; jobs that only read</td><td>Everyone's</td></tr>
+<tr><td><b>admin</b></td><td>The people who run the workspace</td><td>In full (each time is logged)</td><td>Everything: tables, jobs, views, users, agents, the plan</td><td>Everyone's</td></tr>
+</table></div>
+<div class="box"><b>Give the lowest role that does the job</b>
+<p>Most people should be analysts. They can do all the analysis and never see a full name or number. Keep admin for one or two people.</p></div>
+
+<h3>Add a user</h3>
+<ol class="steps">
+<li>Open <b>Users &amp; AI agents</b> and go to <b>Users</b>.</li>
+<li>Type the person's work email.</li>
+<li>Pick a role.</li>
+<li>Type a first password of 10 or more characters, and click <b>Add user</b>.</li>
+<li>Tell the person their password in a safe way. They sign in at <a href="https://app.bytewrightdata.com">app.bytewrightdata.com</a>.</li>
+</ol>
+<ul>
+  <li><b>Same company only.</b> If your workspace was set up with a company email, new users must have an address at the same domain. Settings shows which domain.</li>
+  <li><b>Trial limit:</b> 3 users.</li>
+</ul>
+
+<h3>Loan example</h3>
+<div class="tw"><table>
+<tr><th>Person</th><th>Role</th><th>Why</th></tr>
+<tr><td>The data lead</td><td>admin</td><td>Uploads tables, builds the nightly job and the views</td></tr>
+<tr><td>Asha, a collections analyst</td><td>analyst</td><td>Ranks overdue loans by city. Sees <code>M*** K***</code>, not the name.</td></tr>
+<tr><td>Ravi, the compliance officer</td><td>compliance</td><td>Checks who saw what. Can see full values when an investigation needs it.</td></tr>
+</table></div>
+
+<h2>AI agents</h2>
+<p>The top card lists the agents connected to your workspace.</p>
+<div class="tw"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td>Status</td><td><b>online</b>: connected now. <b>offline</b>: not heard from recently. <b>revoked</b>: no longer allowed to connect.</td></tr>
+<tr><td>Version</td><td>The agent software's version</td></tr>
+<tr><td>Last seen</td><td>When it last checked in</td></tr>
+<tr><td>Results address</td><td>Where your browser fetches results from, for example <code>http://localhost:8091</code></td></tr>
+</table></div>
+<h3>Connect an agent</h3>
+<p>Click <b>Create a registration code</b>. The code works once and has an expiry time shown next to it. Use it when you start the agent: <a href="install.html">Connect your machine</a> has the steps.</p>
+<p>After the first start the agent has its own secret key, kept on your machine. The code is not needed again.</p>
+
+<h2>Dashboards (BI tool)</h2>
+<p>Click <b>Create a BI token</b> to make the token that lets Superset on your side ask Bytewright for data. Superset uses it to list tables and to run each chart's query as the person who is looking, masked for their role.</p>
+<ul>
+  <li><b>Copy it when it is shown.</b> It is not shown again.</li>
+  <li><b>A new token replaces the old one.</b> If you make a new one, update Superset's settings, or dashboards stop loading.</li>
+</ul>
+<p>The standard install uses this token for you. See <a href="install.html">Connect your machine</a>.</p>
+
+<h2>Good to know</h2>
+<ul>
+  <li><b>Treat codes and tokens like passwords.</b> Do not paste them in chat or email.</li>
+  <li><b>Everything on this page is logged:</b> added a user, made a BI token, made an AI agent code, AI agent connected.</li>
+  <li><b>To remove a user or change a role,</b> write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a> for now. This is not in the app yet.</li>
+  <li><b>Forgot a password?</b> Write to the same address.</li>
+</ul>
+</article>
+<div class="pn"><a href="cost-xray.html"><small>Previous</small>Cost X-ray</a><a class="nx" href="plan-and-settings.html"><small>Next</small>Plan and settings</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

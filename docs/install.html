@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect your machine · Bytewright docs</title>
+<meta name="description" content="The AI agent is the part of Bytewright that runs on your side, next to your data. This guide starts it with Docker and connects it to your workspace. It is the only step that needs a terminal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html" class=on>Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html" class=on>Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Connect your machine</h1>
+<p class="lead">The AI agent is the part of Bytewright that runs on your side, next to your data. This guide starts it with Docker and connects it to your workspace. It is the only step that needs a terminal.</p>
+<h2>What gets installed</h2>
+<p>Three small services run on your machine. All three stay inside your network.</p>
+<div class="tw"><table>
+<tr><th>Service</th><th>What it does</th><th>Address on your machine</th></tr>
+<tr><td>AI agent</td><td>Runs queries, jobs and uploads on your data. Sends results to your browser.</td><td><code>http://localhost:8091</code></td></tr>
+<tr><td>Python (Jupyter)</td><td>Runs the Python cells of your notebooks.</td><td>internal only</td></tr>
+<tr><td>Apache Superset</td><td>Draws your dashboards.</td><td><code>http://localhost:8098</code></td></tr>
+</table></div>
+
+<h2>How the connection works</h2>
+<div class="flow">
+  <div><b>1. Your agent calls out</b>It connects to Bytewright's cloud over HTTPS and asks "any work for me?".</div><i>→</i>
+  <div><b>2. Work comes back signed</b>A query or job step, checked and signed by Bytewright's cloud.</div><i>→</i>
+  <div><b>3. The agent runs it</b>On your data, on your machine.</div><i>→</i>
+  <div><b>4. Results go to your browser</b>Directly from the agent. Only counts and timings go to Bytewright's cloud.</div>
+</div>
+<div class="box priv"><b>Network rules you need</b>
+<p>One rule: the machine must be able to reach <code>app.bytewrightdata.com</code> on port 443 (HTTPS), outbound. Bytewright never connects in to your network, so you do not open any inbound port to the internet.</p></div>
+
+<h2>What you need</h2>
+<ul>
+  <li><b>Docker</b> with Docker Compose. Docker Desktop on a Mac or Windows laptop, or Docker Engine on Linux.</li>
+  <li><b>Memory and disk:</b> we suggest 8 GB of RAM, 2 CPU cores and 10 GB of free disk.</li>
+  <li><b>The install folder.</b> Bytewright sends it with your welcome email. It holds <code>docker-compose.yml</code> and <code>connect.sh</code>.</li>
+  <li><b>An admin sign-in</b> to your workspace.</li>
+</ul>
+
+<h2>Steps</h2>
+<ol class="steps">
+<li><b>Create a registration code.</b><br>In the web app open <b>Users &amp; AI agents</b> and click <b>Create a registration code</b>. The code starts with <code>bwr_</code>. It works once and expires, so use it soon.</li>
+<li><b>Create a BI token.</b><br>On the same page click <b>Create a BI token</b>. It starts with <code>bwb_</code> and lets Superset ask Bytewright for data. Copy it now. It is shown only once.</li>
+<li><b>Open a terminal in the install folder</b> and run:
+<pre><code>export BW_REGISTRATION_CODE=bwr_your_code_here
+export BW_BI_TOKEN=bwb_your_token_here
+./connect.sh https://app.bytewrightdata.com</code></pre>
+The script saves these settings in a file named <code>.env</code> that only you can read, loads a small set of made-up sample tables so you have something to query, and starts the three services.</li>
+<li><b>Check that it worked.</b><br>Go back to the web app and open <b>Overview</b>. The "AI agent" box should say <b>online</b>, and step 1 of Getting started is ticked. The first start of Superset takes a minute or two.</li>
+</ol>
+
+<figure><img src="img/users.png" alt="The Users and AI agents page with one agent online">
+<figcaption>Users &amp; AI agents: the connected agent, its version and when it was last seen.</figcaption></figure>
+
+<h2>Day-to-day commands</h2>
+<p>Run these in the install folder.</p>
+<div class="tw"><table>
+<tr><th>To do this</th><th>Run</th></tr>
+<tr><td>See what is running</td><td><code>docker compose ps</code></td></tr>
+<tr><td>Read the agent's log</td><td><code>docker compose logs -f agent</code></td></tr>
+<tr><td>Stop everything (data is kept)</td><td><code>docker compose stop</code></td></tr>
+<tr><td>Start again</td><td><code>docker compose up -d</code></td></tr>
+<tr><td>Remove this side and its data, then start fresh</td><td><code>./connect.sh https://app.bytewrightdata.com --reset</code> (needs a new code and token)</td></tr>
+</table></div>
+
+<h2>If something goes wrong</h2>
+<div class="tw"><table>
+<tr><th>What you see</th><th>What it means</th><th>What to do</th></tr>
+<tr><td>"Could not reach your AI agent at http://localhost:8091"</td><td>Your browser cannot reach the agent.</td><td>Use the web app on the same machine where the agent runs. Check <code>docker compose ps</code> shows the agent as running.</td></tr>
+<tr><td>Overview says the agent is <b>offline</b></td><td>The agent is stopped, or cannot reach Bytewright's cloud.</td><td>Run <code>docker compose up -d</code>. Check the machine can open <code>https://app.bytewrightdata.com</code>. Read the agent's log.</td></tr>
+<tr><td>"port is already allocated"</td><td>Another program uses port 8091 or 8098.</td><td>Pick other ports: put <code>BW_AGENT_PORT=8092</code> and <code>BW_BI_PORT=8099</code> before the command.</td></tr>
+<tr><td>The registration code is refused</td><td>It was used already, or it expired.</td><td>Create a new code in the web app. Run <code>./connect.sh … --reset</code> with the new code.</td></tr>
+<tr><td>A message that the Trial plan allows 1 AI agent</td><td>A trial has one agent, and one is already online.</td><td>Stop the other agent first, or <a href="plan-and-settings.html">ask for an upgrade</a>.</td></tr>
+<tr><td>Dashboards page stays empty</td><td>Superset is still starting, or the BI token is missing.</td><td>Wait two minutes and reload. If it is still empty, check <code>docker compose logs superset-init</code>.</td></tr>
+</table></div>
+
+<div class="box warn"><b>For a team, not only one laptop</b>
+<p>In the default setup the agent listens on <code>localhost</code>, so the web app works from that one machine. For a team, the agent runs on a server inside your network and every user's browser must be able to reach it (on the office network or VPN). There is also a Helm chart for Kubernetes. Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a> and we will set this up with you.</p></div>
+
+<h2>Next</h2>
+<p>With the agent online, <a href="lakehouse.html">add your first table</a>.</p>
+</article>
+<div class="pn"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="nx" href="loan-example.html"><small>Next</small>The loan example</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

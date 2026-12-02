@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notebooks · Bytewright docs</title>
+<meta name="description" content="A notebook is a page of cells: SQL, Python and plain notes, run one after another. Use it for analysis you want to keep, explain and run again.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html" class=on>Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html" class=on>Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Notebooks</h1>
+<p class="lead">A notebook is a page of cells: SQL, Python and plain notes, run one after another. Use it for analysis you want to keep, explain and run again.</p>
+<figure><img src="img/notebooks.png" alt="The Loan portfolio review notebook with a SQL result and a Python chart">
+<figcaption>"Loan portfolio review": a SQL cell, a Python cell that reads a materialized view, and a chart.</figcaption></figure>
+
+<h2>What it is</h2>
+<p>The SQL editor answers one question at a time and forgets it. A notebook keeps a whole line of thought: the question, the query, the chart, and a note on what it means. You can run it again next week, or have a job run it every night.</p>
+
+<h2>The three kinds of cell</h2>
+<div class="tw"><table>
+<tr><th>Cell</th><th>What you write</th><th>What you get</th></tr>
+<tr><td><b>SQL</b></td><td>A SELECT query</td><td>A result table, masked for your role, same as in the SQL editor</td></tr>
+<tr><td><b>Python</b></td><td>Python code. <code>bw.sql("…")</code> runs a query and gives you a pandas table.</td><td>Tables, printed text, charts (matplotlib works)</td></tr>
+<tr><td><b>Text</b></td><td>Notes. <code>#</code> makes a heading, <code>**bold**</code> makes bold.</td><td>Formatted text. Click it to edit.</td></tr>
+</table></div>
+
+<h2>How to use it</h2>
+<ol class="steps">
+<li>Open <b>Notebooks</b> and click <b>New</b>. Click the name at the top to change it.</li>
+<li>Add cells with <b>+ SQL</b>, <b>+ Python</b> and <b>+ Text</b> at the bottom.</li>
+<li>Run one cell with <b>▶ Run</b> or <b>Shift+Enter</b> (which also moves to the next cell). Run everything with <b>Run all</b>. It stops at the first cell that fails.</li>
+<li>Use the small buttons on a cell to move it up or down, change its type, or delete it.</li>
+</ol>
+<p>The notebook saves itself a moment after you stop typing. The top bar shows "Saved".</p>
+<div class="tw"><table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td>Run all</td><td>Runs every cell from the top</td></tr>
+<tr><td>Stop</td><td>Stops the cell that is running</td></tr>
+<tr><td>Schedule…</td><td>Opens a new job that runs this notebook. See below.</td></tr>
+<tr><td>Restart Python</td><td>Starts a fresh Python session. Variables are forgotten.</td></tr>
+<tr><td>Delete</td><td>Deletes the notebook, after you confirm</td></tr>
+</table></div>
+
+<h3>Loan example</h3>
+<p>Three cells from "Loan portfolio review". First a SQL cell:</p>
+<pre><code>SELECT product, count(*) AS loans, round(sum(outstanding)) AS outstanding,
+       round(avg(interest_rate), 1) AS average_rate
+FROM loans
+GROUP BY product
+ORDER BY outstanding DESC</code></pre>
+<p>Then a Python cell that reads a materialized view into pandas:</p>
+<pre><code>risk = bw.sql("SELECT city, outstanding, overdue_percent, npa_percent FROM mart_city_risk_ranking")
+risk.sort_values("overdue_percent", ascending=False)</code></pre>
+<p>Then a chart:</p>
+<pre><code>import matplotlib.pyplot as plt
+
+ax = risk.sort_values("overdue_percent").plot.barh(x="city", y="overdue_percent",
+                                                   legend=False, color="#14B8A6", figsize=(7, 3.5))
+ax.set_xlabel("Overdue share of outstanding (%)")
+ax.set_title("Overdue by city")
+plt.tight_layout()
+plt.show()</code></pre>
+
+<h2>How it works</h2>
+<ul>
+  <li><b>The code is kept by Bytewright's cloud</b> so you can open the notebook from any browser.</li>
+  <li><b>Python runs on your side,</b> in your own Python session next to your agent. The session starts on your first Python cell and remembers variables between cells.</li>
+  <li><b>Outputs exist only in your browser.</b> They are not saved anywhere. Reload the page and you run the cells again.</li>
+  <li><b>It runs as you.</b> <code>bw.sql</code> in a Python cell goes through the same role check as the SQL editor. An analyst gets masked columns in pandas too.</li>
+</ul>
+<div class="box priv"><b>What leaves your network</b>
+<p>The text of the cells, when saved. No outputs. Do not paste personal data into a cell: it would be saved as code.</p></div>
+
+<h2>Schedule a notebook</h2>
+<ol class="steps">
+<li>Open the notebook and click <b>Schedule…</b>. The Jobs page opens with a new job that has one "Run a notebook" step for this notebook.</li>
+<li>Set <b>On a schedule</b> and a time, then <b>Save</b>.</li>
+</ol>
+<p>The job runs the notebook from top to bottom in a fresh Python session. What comes back is how many cells ran, how long each took, and which one failed, if any. You can see this per cell in <a href="graph-view.html">Graph View</a>. A notebook can also be one step among others, as in the loan example's nightly job. More in <a href="jobs.html">Jobs</a>.</p>
+
+<h2>A notebook as a whole pipeline</h2>
+<p>You can put a whole pipeline in one notebook: SQL cells that create materialized views, checks in Python, and a summary at the end. Schedule it and the views it creates show up in the Data lineage tab of Graph View like any others. Building ordinary tables is still done with job steps.</p>
+
+<h2>Good to know</h2>
+<ul>
+  <li><b>Notebooks are personal.</b> You see your own. A scheduled notebook runs as its owner.</li>
+  <li><b>Trial limits:</b> 5 notebooks per user. A scheduled run may take up to 15 minutes.</li>
+  <li><b>A notebook used by a job cannot be deleted</b> until you remove that step from the job.</li>
+</ul>
+</article>
+<div class="pn"><a href="ask-bytewright.html"><small>Previous</small>Ask Bytewright</a><a class="nx" href="dashboards.html"><small>Next</small>Dashboards</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>
