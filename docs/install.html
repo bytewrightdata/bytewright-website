@@ -22,6 +22,7 @@
 <a href="index.html">Welcome</a>
 <a href="getting-started.html">Getting started</a>
 <a href="install.html" class=on>Connect your machine</a>
+<a href="install-cloud.html">On a cloud VM</a>
 <a href="loan-example.html">The loan example</a>
 <a href="security.html">What leaves your network</a>
 <div class="grp">Data</div>
@@ -52,6 +53,7 @@
 <a href="index.html">Welcome</a>
 <a href="getting-started.html">Getting started</a>
 <a href="install.html" class=on>Connect your machine</a>
+<a href="install-cloud.html">On a cloud VM</a>
 <a href="loan-example.html">The loan example</a>
 <a href="security.html">What leaves your network</a>
 <div class="grp">Data</div>
@@ -102,6 +104,28 @@
 <div class="box priv"><b>Network rules you need</b>
 <p>One rule: the machine must be able to reach <code>app.bytewrightdata.com</code> on port 443 (HTTPS), outbound. Bytewright never connects in to your network, so you do not open any inbound port to the internet.</p></div>
 
+<h2>Where will the agent run?</h2>
+<div class="tw"><table>
+<tr><th>Where</th><th>Use this guide</th></tr>
+<tr><td>Your own laptop (macOS, Windows or Linux)</td><td>This page. The browser and the agent are on the same machine, so the address <code>localhost</code> just works.</td></tr>
+<tr><td>A virtual machine in AWS, Azure or Google Cloud</td><td>This page for the install, plus <a href="install-cloud.html">Run the agent on a cloud VM</a> for the VM, its network rules and how your browser reaches it.</td></tr>
+<tr><td>A server for a whole team, or Kubernetes</td><td>Write to us. See "For a team" at the end.</td></tr>
+</table></div>
+
+<h2>Get Docker ready, by operating system</h2>
+<div class="tw"><table>
+<tr><th>System</th><th>What to install</th><th>Where you run the commands</th></tr>
+<tr><td><b>macOS</b></td><td>Docker Desktop for Mac. Start it and wait for "Docker Desktop is running".</td><td>Terminal</td></tr>
+<tr><td><b>Windows 10 or 11</b></td><td>WSL 2 with Ubuntu (<code>wsl --install</code> in PowerShell as administrator, then restart), then Docker Desktop for Windows with "Use the WSL 2 based engine" on and your Ubuntu switched on under Settings → Resources → WSL integration.</td><td>The <b>Ubuntu</b> terminal, not PowerShell or Command Prompt. The install script is a Linux shell script.</td></tr>
+<tr><td><b>Ubuntu or other Linux</b></td><td>Docker Engine with the Compose plugin:<br><code>curl -fsSL https://get.docker.com | sudo sh</code><br><code>sudo usermod -aG docker $USER</code> (then log out and in)</td><td>Any terminal</td></tr>
+</table></div>
+<p>Check on any system with <code>docker compose version</code>. It should print a version number.</p>
+<ul>
+  <li><b>Windows:</b> keep the install folder inside Ubuntu's own files (for example <code>~/bytewright-install</code>), not under <code>C:\</code>. In your Windows browser, <code>localhost:8091</code> reaches the agent as it does on a Mac.</li>
+  <li><b>Docker Desktop memory:</b> under Settings → Resources, give Docker at least 6 GB.</li>
+  <li><b>Laptops sleep.</b> Scheduled jobs run only while the laptop is on and Docker is running. For jobs that must run at night, use a <a href="install-cloud.html">cloud VM</a>.</li>
+</ul>
+
 <h2>What you need</h2>
 <ul>
   <li><b>Docker</b> with Docker Compose. Docker Desktop on a Mac or Windows laptop, or Docker Engine on Linux.</li>
@@ -139,7 +163,7 @@ The script saves these settings in a file named <code>.env</code> that only you 
 <h2>If something goes wrong</h2>
 <div class="tw"><table>
 <tr><th>What you see</th><th>What it means</th><th>What to do</th></tr>
-<tr><td>"Could not reach your AI agent at http://localhost:8091"</td><td>Your browser cannot reach the agent.</td><td>Use the web app on the same machine where the agent runs. Check <code>docker compose ps</code> shows the agent as running.</td></tr>
+<tr><td>"Could not reach your AI agent at http://localhost:8091"</td><td>Your browser cannot reach the agent.</td><td>Use the web app on the same machine where the agent runs. Check <code>docker compose ps</code> shows the agent as running. If the agent is on a cloud VM, open the SSH tunnel: see <a href="install-cloud.html">Run the agent on a cloud VM</a>.</td></tr>
 <tr><td>Overview says the agent is <b>offline</b></td><td>The agent is stopped, or cannot reach Bytewright's cloud.</td><td>Run <code>docker compose up -d</code>. Check the machine can open <code>https://app.bytewrightdata.com</code>. Read the agent's log.</td></tr>
 <tr><td>"port is already allocated"</td><td>Another program uses port 8091 or 8098.</td><td>Pick other ports: put <code>BW_AGENT_PORT=8092</code> and <code>BW_BI_PORT=8099</code> before the command.</td></tr>
 <tr><td>The registration code is refused</td><td>It was used already, or it expired.</td><td>Create a new code in the web app. Run <code>./connect.sh … --reset</code> with the new code.</td></tr>
@@ -148,12 +172,12 @@ The script saves these settings in a file named <code>.env</code> that only you 
 </table></div>
 
 <div class="box warn"><b>For a team, not only one laptop</b>
-<p>In the default setup the agent listens on <code>localhost</code>, so the web app works from that one machine. For a team, the agent runs on a server inside your network and every user's browser must be able to reach it (on the office network or VPN). There is also a Helm chart for Kubernetes. Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a> and we will set this up with you.</p></div>
+<p>In the default setup the agent listens on <code>localhost</code>, so the web app works from that one machine (or through an SSH tunnel to a VM). For a team, the agent runs on a server inside your network and every user's browser must be able to reach it (on the office network or VPN). There is also a Helm chart for Kubernetes. Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a> and we will set this up with you.</p></div>
 
 <h2>Next</h2>
 <p>With the agent online, <a href="lakehouse.html">add your first table</a>.</p>
 </article>
-<div class="pn"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="nx" href="loan-example.html"><small>Next</small>The loan example</a></div>
+<div class="pn"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="nx" href="install-cloud.html"><small>Next</small>On a cloud VM</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

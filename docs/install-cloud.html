@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run the agent on a cloud VM · Bytewright docs</title>
+<meta name="description" content="How to run the AI agent on a virtual machine in AWS, Azure or Google Cloud instead of your laptop, and how your browser reaches it. The steps are the same on all three clouds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="install-cloud.html" class=on>On a cloud VM</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div></details>
+  <div class="menu desk"><div class="grp">Start here</div>
+<a href="index.html">Welcome</a>
+<a href="getting-started.html">Getting started</a>
+<a href="install.html">Connect your machine</a>
+<a href="install-cloud.html" class=on>On a cloud VM</a>
+<a href="loan-example.html">The loan example</a>
+<a href="security.html">What leaves your network</a>
+<div class="grp">Data</div>
+<a href="lakehouse.html">Lakehouse</a>
+<a href="catalog.html">Catalog</a>
+<div class="grp">Analyze</div>
+<a href="sql-editor.html">SQL editor</a>
+<a href="ask-bytewright.html">Ask Bytewright</a>
+<a href="notebooks.html">Notebooks</a>
+<a href="dashboards.html">Dashboards</a>
+<div class="grp">Pipelines</div>
+<a href="jobs.html">Jobs</a>
+<div class="grp">Views</div>
+<a href="materialized-views.html">Materialized views</a>
+<a href="graph-view.html">Graph View</a>
+<div class="grp">Govern</div>
+<a href="dpdp-xray.html">DPDP X-ray</a>
+<a href="audit-log.html">Audit log</a>
+<div class="grp">Cost</div>
+<a href="cost-dashboard.html">Cost dashboard</a>
+<a href="cost-xray.html">Cost X-ray</a>
+<div class="grp">Workspace</div>
+<a href="users-and-agents.html">Users and AI agents</a>
+<a href="plan-and-settings.html">Plan and settings</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a></div>
+</aside>
+<main>
+<article>
+<h1>Run the agent on a cloud VM</h1>
+<p class="lead">How to run the AI agent on a virtual machine in AWS, Azure or Google Cloud instead of your laptop, and how your browser reaches it. The steps are the same on all three clouds.</p>
+<h2>Laptop or cloud VM?</h2>
+<div class="tw"><table>
+<tr><th></th><th>Your laptop</th><th>A cloud VM</th></tr>
+<tr><td>Good for</td><td>A first look, one person</td><td>Real data that already sits in your cloud; an agent that stays on overnight for scheduled jobs</td></tr>
+<tr><td>Scheduled jobs</td><td>Run only while the laptop is on and awake</td><td>Run at any hour</td></tr>
+<tr><td>Where the data sits</td><td>On the laptop's disk</td><td>On the VM's disk, inside your cloud account</td></tr>
+<tr><td>Extra step</td><td>None</td><td>An SSH tunnel from your laptop (below)</td></tr>
+</table></div>
+
+<h2>Why "localhost" needs care on a VM</h2>
+<p>Results do not come from Bytewright's cloud. Your <b>browser</b> fetches them straight from the agent, at the agent's <b>results address</b>. In the standard install that address is <code>http://localhost:8091</code>, which means "port 8091 on the machine the browser is running on".</p>
+<ul>
+  <li><b>Agent on your laptop:</b> the browser and the agent are on the same machine, so <code>localhost</code> is right.</li>
+  <li><b>Agent on a VM:</b> the browser is on your laptop and the agent is on the VM. <code>localhost</code> on your laptop has nothing listening, and you see "Could not reach your AI agent".</li>
+</ul>
+<p>The simple fix is an <b>SSH tunnel</b>. It makes port 8091 on your laptop lead to port 8091 on the VM, through the SSH connection you already use. The address stays <code>localhost</code>, nothing in the install changes, and you do not open any port on the VM to the internet.</p>
+<div class="flow">
+  <div><b>Your browser</b>asks <code>localhost:8091</code></div><i>→</i>
+  <div><b>SSH tunnel</b>encrypted, over port 22</div><i>→</i>
+  <div><b>The VM</b>agent on port 8091, dashboards on 8098</div>
+</div>
+
+<h2>1. Create the VM</h2>
+<p>Any of these is enough for a trial. Choose a region in India if your data must stay in India.</p>
+<div class="tw"><table>
+<tr><th>Cloud</th><th>Size (2 CPUs, 8 GB RAM)</th><th>Image</th><th>Disk</th></tr>
+<tr><td>AWS (EC2)</td><td><code>t3.large</code></td><td>Ubuntu Server 24.04 LTS</td><td>30 GB</td></tr>
+<tr><td>Azure (Virtual Machine)</td><td><code>Standard_D2s_v5</code></td><td>Ubuntu Server 24.04 LTS</td><td>30 GB</td></tr>
+<tr><td>Google Cloud (Compute Engine)</td><td><code>e2-standard-2</code></td><td>Ubuntu 24.04 LTS</td><td>30 GB</td></tr>
+</table></div>
+
+<h3>Network rules</h3>
+<div class="tw"><table>
+<tr><th>Direction</th><th>What to allow</th><th>Where you set it</th></tr>
+<tr><td>Inbound</td><td><b>Only SSH (port 22), only from your own IP address.</b> Do not open 8091 or 8098.</td><td>AWS: security group. Azure: network security group. Google Cloud: VPC firewall rule.</td></tr>
+<tr><td>Outbound</td><td>HTTPS (port 443) to <code>app.bytewrightdata.com</code>. All three clouds allow outbound traffic by default.</td><td>Same place, only if your company restricts outbound traffic</td></tr>
+</table></div>
+<p>The VM does not need a public name or a certificate. If your company reaches VMs over a VPN or a bastion host instead of a public IP, that works too: you only need to be able to SSH to the VM.</p>
+
+<h2>2. Install Docker on the VM</h2>
+<p>SSH to the VM, then:</p>
+<pre><code>curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+exit</code></pre>
+<p>Log in again so the group change takes effect, and check:</p>
+<pre><code>docker compose version</code></pre>
+
+<h2>3. Copy the install folder and start the agent</h2>
+<p>From your laptop, copy the folder Bytewright sent you:</p>
+<pre><code>scp -r bytewright-install ubuntu@YOUR_VM_ADDRESS:~/</code></pre>
+<p>The user name depends on the cloud and image: <code>ubuntu</code> on AWS, the name you chose on Azure, your Google account name on Google Cloud.</p>
+<p>Then on the VM, run the same three lines as in <a href="install.html">Connect your machine</a>, with the code and token from the web app:</p>
+<pre><code>cd ~/bytewright-install
+export BW_REGISTRATION_CODE=bwr_your_code_here
+export BW_BI_TOKEN=bwb_your_token_here
+./connect.sh https://app.bytewrightdata.com</code></pre>
+<p>The services restart by themselves if the VM reboots.</p>
+
+<h2>4. Open the tunnel from your laptop</h2>
+<p>Run this on your <b>laptop</b>, and leave the window open while you use Bytewright:</p>
+<pre><code>ssh -N -L 8091:localhost:8091 -L 8098:localhost:8098 ubuntu@YOUR_VM_ADDRESS</code></pre>
+<div class="tw"><table>
+<tr><th>Part</th><th>Meaning</th></tr>
+<tr><td><code>-L 8091:localhost:8091</code></td><td>Port 8091 on your laptop leads to the agent on the VM</td></tr>
+<tr><td><code>-L 8098:localhost:8098</code></td><td>Port 8098 on your laptop leads to the dashboards on the VM</td></tr>
+<tr><td><code>-N</code></td><td>Only the tunnel, no remote shell</td></tr>
+</table></div>
+<p>On AWS you usually add your key file: <code>ssh -i my-key.pem -N -L …</code>. The command is the same in Terminal on macOS and Linux, and in PowerShell on Windows 10 and 11, which include <code>ssh</code>.</p>
+
+<h2>5. Check that it works</h2>
+<ol class="steps">
+<li>In the web app, <b>Overview</b> shows the AI agent as <b>online</b>. This part works even without the tunnel, because the agent calls out to Bytewright's cloud by itself.</li>
+<li>Open <b>SQL editor</b> and run a query. Rows appear. This is the part that needs the tunnel.</li>
+<li>Open <b>Dashboards</b>. Superset appears inside the page.</li>
+</ol>
+
+<h2>What works without the tunnel</h2>
+<div class="tw"><table>
+<tr><th>Works with the tunnel closed</th><th>Needs the tunnel open</th></tr>
+<tr><td>Scheduled jobs and materialized view refreshes, at any hour<br>The Catalog, Lakehouse lists, Graph View, DPDP X-ray, Audit log, Cost pages</td><td>Seeing rows: SQL editor, Ask, notebook outputs<br>Dashboards<br>Uploading a file</td></tr>
+</table></div>
+<p>So you can close your laptop at night. The nightly job still runs on the VM, and the result is waiting in the morning.</p>
+
+<h2>If something goes wrong</h2>
+<div class="tw"><table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>"Could not reach your AI agent at http://localhost:8091"</td><td>The tunnel is not open. Start the <code>ssh -N -L …</code> command on your laptop again.</td></tr>
+<tr><td><code>bind: Address already in use</code> when opening the tunnel</td><td>Something on your laptop already uses 8091 or 8098, often an agent you ran locally earlier. Stop it (<code>docker compose stop</code> in that folder) and try again.</td></tr>
+<tr><td>SSH times out</td><td>The inbound rule does not allow your current IP address. Your IP changes when you change network; update the rule.</td></tr>
+<tr><td>The agent stays offline</td><td>On the VM, run <code>docker compose logs agent</code>. Check the VM can reach the internet: <code>curl -I https://app.bytewrightdata.com</code>.</td></tr>
+<tr><td>The tunnel drops after a while</td><td>Add <code>-o ServerAliveInterval=60</code> to the ssh command.</td></tr>
+</table></div>
+
+<h2>For a whole team</h2>
+<p>A tunnel is right for one or two people in a trial. For a team, nobody should need a tunnel: the agent gets its own address inside your network, with HTTPS, that every user's browser can reach over the office network or VPN. Browsers require HTTPS here because the web app itself is served over HTTPS; only <code>localhost</code> is exempt.</p>
+<p>That setup needs a name and a certificate from your own IT team, so we do it together. Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.</p>
+
+<h2>Reading data that is already in your cloud</h2>
+<p>A VM in the same network as your databases can import from them directly. Set the connection string as an environment variable on the VM and use an import step, as described in <a href="lakehouse.html">Lakehouse</a>. The connection string stays on the VM.</p>
+</article>
+<div class="pn"><a href="install.html"><small>Previous</small>Connect your machine</a><a class="nx" href="loan-example.html"><small>Next</small>The loan example</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>
