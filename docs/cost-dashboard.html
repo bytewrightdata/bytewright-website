@@ -112,9 +112,9 @@
 <p>Each table has two money columns: <b>cost</b> (on Bytewright) and <b>baseline</b> (always-on warehouse). The difference is the saving.</p>
 
 <h2>How it works</h2>
-<p>After each query, your AI agent reports how many rows it returned and how long it took. Bytewright's cloud multiplies the time by a price to get the cost. The baseline assumes a warehouse that is billed for every hour, busy or not.</p>
+<p>Your AI agent reports how long each query took, and Bytewright turns that into a cost. The baseline assumes a warehouse that is billed for every hour, busy or not.</p>
 <div class="box priv"><b>What is a "query code"?</b>
-<p>Bytewright's cloud does not keep the text of your queries. It keeps a one-way code worked out from the text. The same query always gives the same code, so you can see that one query ran 200 times without anyone storing what it said.</p></div>
+<p>Bytewright's cloud does not keep the text of your queries. It keeps a short code in its place, so you can see that one query ran 200 times without anyone storing what it said.</p></div>
 
 <h3>Loan example</h3>
 <p>After a week, Sunrise Lending's page shows most queries coming from the dashboard, not from people typing SQL. Because the dashboard's charts read the small <a href="materialized-views.html">materialized views</a>, each of those queries takes a few milliseconds, and the cost stays low even as more people open it.</p>

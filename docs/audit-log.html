@@ -96,7 +96,7 @@
 <tr><td>user, role</td><td>Who did it, and the role they had then</td></tr>
 <tr><td>action</td><td>What they did, in plain words: "ran a query", "signed in", "added a user", "job ran"</td></tr>
 <tr><td>detail</td><td>What it touched: table names, masked columns, the job or view name</td></tr>
-<tr><td>hash</td><td>The entry's fingerprint (see below)</td></tr>
+<tr><td>hash</td><td>The entry's fingerprint, used for the tamper check</td></tr>
 </table></div>
 
 <h3>What a query entry tells you</h3>
@@ -125,8 +125,7 @@
 </table></div>
 
 <h2>Why it cannot be quietly changed</h2>
-<p>Each entry stores a fingerprint (a hash) worked out from its own contents <b>and</b> the fingerprint of the entry before it. The entries form a chain.</p>
-<p>If anyone edits or deletes an old entry, its fingerprint no longer matches what the next entry recorded, and every link after it is wrong. Each time you open the page Bytewright checks the whole chain:</p>
+<p>The log is tamper-evident. Each time you open the page Bytewright checks that every entry is still as it was written:</p>
 <ul>
   <li><b>hash chain verified ✓</b> means every entry is as it was written.</li>
   <li><b>hash chain BROKEN ✗</b> means something was changed. Write to us straight away.</li>
@@ -134,7 +133,7 @@
 
 <h2>What is not in the log</h2>
 <div class="box priv"><b>Names only, never values</b>
-<p>The log holds table and column names, counts and codes. It does not hold data values or the text of queries. For Python cells it keeps the notebook's name, the length of the code and a fingerprint of it, not the code.</p></div>
+<p>The log holds table and column names, counts and codes. It does not hold data values or the text of queries.</p></div>
 
 <h3>Loan example</h3>
 <p>Asha, an analyst at Sunrise Lending, runs the overdue-customers query. Her entry reads: <i>ran a query · loans, customers · masked: customer_name, mobile, pan</i>.</p>

@@ -92,7 +92,7 @@
       <li>Table and column names, column types</li>
       <li>Row counts and table sizes</li>
       <li>Which columns look like personal data (a label, decided from counts taken on your side)</li>
-      <li>The text of your SQL, with typed values replaced by <code>$1</code>, <code>$2</code></li>
+      <li>The text of your SQL, with the values you typed in comparisons taken out</li>
       <li>Job steps, view definitions and notebook code you save</li>
       <li>Users' emails, names, roles and sign-in times</li>
       <li>For each run: status, row count and time taken</li>
@@ -112,14 +112,14 @@
 
 <h2>How a query travels</h2>
 <ol class="steps">
-<li><b>In your browser.</b> You type <code>SELECT customer_name, mobile FROM customers WHERE city = 'Pune'</code>. Before anything is sent, the page replaces <code>'Pune'</code> with <code>$1</code> and keeps the real value in the browser.</li>
-<li><b>In Bytewright's cloud.</b> The query with <code>$1</code> is checked against your role. For an analyst, the columns that hold personal data are rewritten to their masked form. The result is signed as a short-lived ticket.</li>
-<li><b>In your network.</b> Your browser takes the ticket and the real value to your AI agent. The agent checks the signature and runs the query on your data.</li>
+<li><b>In your browser.</b> You type <code>SELECT customer_name, mobile FROM customers WHERE city = 'Pune'</code>. Before anything is sent, the value <code>'Pune'</code> is taken out and kept in the browser.</li>
+<li><b>In Bytewright's cloud.</b> The query is checked against your role, and masking is applied for analysts. It is then approved for a short time.</li>
+<li><b>In your network.</b> Your AI agent checks the approval and runs the query on your data.</li>
 <li><b>Back to your browser.</b> The rows go from the agent to your browser. The agent tells Bytewright's cloud only how many rows there were and how long it took.</li>
 </ol>
 <p>Under every result in the SQL editor there is a link, <b>What Bytewright's cloud saw</b>, that shows the exact text that left your browser.</p>
-<div class="box warn"><b>One thing to know about typed values</b>
-<p>Values in comparisons (<code>=</code>, <code>&lt;</code>, <code>LIKE</code>, <code>IN</code>, <code>BETWEEN</code>), long numbers and dates are replaced. Other constants, such as a format string given to a function, stay in the SQL because the engine needs them. Comments are removed. Do not paste personal data into a job step, a view definition or a notebook cell: those are saved as code.</p></div>
+<div class="box warn"><b>Keep personal data out of saved code</b>
+<p>Do not paste personal data into a job step, a view definition or a notebook cell: those are saved as code.</p></div>
 
 <h2>Feature by feature</h2>
 <div class="tw"><table>
@@ -127,7 +127,7 @@
 <tr><td>Upload a file</td><td>The table's name and the file's size</td><td>The file. It goes from your browser to your agent.</td></tr>
 <tr><td>Import from a database</td><td>The <b>name</b> of an environment variable, such as <code>BW_CONN_CORE</code></td><td>The connection string and password, and all the rows</td></tr>
 <tr><td>Catalog and personal-data labels</td><td>Names, types, counts, and a label per column</td><td>The values that were looked at to decide the label</td></tr>
-<tr><td>SQL editor</td><td>Query text with placeholders</td><td>Typed values and all results</td></tr>
+<tr><td>SQL editor</td><td>Query text, without the values you typed</td><td>Typed values and all results</td></tr>
 <tr><td>Ask Bytewright</td><td>Your question; the AI model is given table and column names</td><td>All data. The model never sees a row.</td></tr>
 <tr><td>Notebooks</td><td>The code in the cells (saved so you can reopen it)</td><td>Every output. Outputs are not saved anywhere.</td></tr>
 <tr><td>Dashboards</td><td>Queries from Superset, as for the SQL editor</td><td>Superset itself, and chart data</td></tr>
@@ -140,7 +140,7 @@
 <h2>Network</h2>
 <ul>
   <li><b>Outbound only.</b> The AI agent connects out to <code>app.bytewrightdata.com</code> on port 443. Bytewright's cloud never opens a connection into your network.</li>
-  <li><b>Browser to agent.</b> Your users' browsers talk to the agent directly, inside your network. The agent accepts requests only from the Bytewright web app's address, and only with a ticket signed for that exact query.</li>
+  <li><b>Browser to agent.</b> Your users' browsers talk to the agent directly, inside your network. The agent accepts only requests that Bytewright's cloud has approved.</li>
   <li><b>Encryption.</b> Everything to and from Bytewright's cloud uses HTTPS.</li>
 </ul>
 
@@ -153,7 +153,7 @@
 </table></div>
 
 <h2>The audit log cannot be quietly changed</h2>
-<p>Each entry carries a fingerprint of the entry before it. If someone changes or deletes an old entry, the chain no longer adds up and the <a href="audit-log.html">Audit log</a> page shows "hash chain BROKEN".</p>
+<p>The log is tamper-evident: if an old entry is changed or deleted, the <a href="audit-log.html">Audit log</a> page shows it.</p>
 
 <h2>If you stop using Bytewright</h2>
 <p>Your tables are files in your own storage, in open formats. Stop the agent and they are still there, readable by other tools. When a trial ends, nothing on your side is deleted. See <a href="trial-limits.html">Trial limits</a>.</p>

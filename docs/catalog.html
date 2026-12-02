@@ -97,17 +97,8 @@
 </ol>
 
 <h2>How columns get their labels</h2>
-<p>You do not label columns by hand. When a table arrives, your AI agent looks at it on your side and sends back counts, for example "this column has 400 values and 400 of them look like a PAN". Bytewright's cloud turns those counts into a label.</p>
-<div class="tw"><table>
-<tr><th>Kind</th><th>How it is recognised</th></tr>
-<tr><td>Aadhaar</td><td>12 digits that pass the Aadhaar checksum</td></tr>
-<tr><td>PAN</td><td>The PAN pattern: five letters, four digits, one letter</td></tr>
-<tr><td>Mobile</td><td>Indian mobile number pattern</td></tr>
-<tr><td>Email</td><td>Email address pattern</td></tr>
-<tr><td>Card number</td><td>13 to 19 digits that pass the card checksum</td></tr>
-<tr><td>Bank account, IFSC</td><td>Account and IFSC patterns</td></tr>
-<tr><td>Name, address, date of birth</td><td>By the column's name, for example <code>customer_name</code> or <code>date_of_birth</code></td></tr>
-</table></div>
+<p>You do not label columns by hand. When a table arrives, your AI agent looks at it on your side and sends back only counts. Those counts become a label for each column.</p>
+<p>The kinds it finds: Aadhaar, PAN, mobile, email, card number, bank account, IFSC, name, address and date of birth.</p>
 <div class="box priv"><b>What leaves your network</b>
 <p>Only names, types and counts. The values that were checked stay on your side.</p></div>
 

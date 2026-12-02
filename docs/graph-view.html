@@ -125,14 +125,7 @@
   <li><b>A small badge</b> such as "3 readers" counts the notebooks and job checks that read the table.</li>
 </ul>
 
-<h3>How Bytewright builds this picture</h3>
-<p>You do not draw it. Bytewright reads the definitions it already keeps:</p>
-<ul>
-  <li>From each <b>job step</b> that builds a table: the table it writes and the tables its SELECT reads.</li>
-  <li>From each <b>materialized view</b>: the tables and views its SELECT reads.</li>
-  <li>From <b>notebooks and data checks</b>: the tables they read, shown as readers.</li>
-</ul>
-<p>A table that nothing in Bytewright builds, such as an uploaded file, sits in the first column as a source.</p>
+<p>You do not draw this picture. Bytewright works it out from your jobs, views and notebooks, and keeps it up to date.</p>
 
 <h3>Loan example</h3>
 <p>Click <code>mart_city_risk_ranking</code>, as in the picture. The line above the graph says it is a materialized view that refreshes when a source changes, built from <code>mart_loan_book_by_city</code>, and also read by the notebook "Loan portfolio review". The tables it does not depend on fade out. Follow the arrows back and you reach <code>loans</code> and <code>customers</code>, then <code>raw_loans</code> and <code>raw_customers</code>.</p>

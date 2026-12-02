@@ -114,13 +114,8 @@
 <tr><td><b>Manual</b></td><td>Only when someone clicks <b>Refresh</b>, or a job step refreshes it.</td><td>You want a job to control exactly when it is rebuilt.</td></tr>
 </table></div>
 
-<h2>How Bytewright knows the source changed</h2>
-<p>For every table a view reads, Bytewright remembers a fingerprint from the last refresh. On a trial it looks again every 5 minutes.</p>
-<ul>
-  <li>For Iceberg tables, the fingerprint is the table's <b>snapshot id</b>, which changes on every write.</li>
-  <li>For other tables, it is the <b>row count and size</b>.</li>
-</ul>
-<p>If every fingerprint is the same, the refresh is <b>skipped</b>, and the page counts it under "skipped (nothing changed)". If one is different, the view is rebuilt. No rows are read to decide this.</p>
+<h2>Refreshed only when needed</h2>
+<p>Bytewright keeps watch on the tables a view reads. If none of them changed, the refresh is <b>skipped</b>, and the page counts it under "skipped (nothing changed)". If one changed, the view is rebuilt. No rows are read to decide this.</p>
 <div class="box"><b>"Compute saved"</b>
 <p>Each skipped refresh is work that did not have to run. The page adds up an estimate of what those runs would have cost. The price used is illustrative until your own rates are set.</p></div>
 
@@ -172,7 +167,7 @@ FROM mart_loan_book_by_city</code></pre>
 
 <h2>Good to know</h2>
 <ul>
-  <li><b>Trial limits:</b> 5 views, schedules no more often than hourly, sources checked every 5 minutes.</li>
+  <li><b>Trial limits:</b> 5 views, schedules no more often than hourly.</li>
   <li><b>Masking carries through.</b> If a view selects a personal-data column, that column is labelled and masked in the view too.</li>
   <li><b>The definition is saved as code</b> by Bytewright's cloud. The rows it produces stay on your side.</li>
   <li><b>Everyone can read</b> a view and see the list. Only admins create, refresh and drop.</li>
