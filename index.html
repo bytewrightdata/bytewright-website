@@ -384,6 +384,9 @@
         <label>Name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name" aria-describedby="err-name"><span class="err" id="err-name" aria-live="polite"></span></label>
         <label>Work email<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@company.com" aria-describedby="err-email"><span class="err" id="err-email" aria-live="polite"></span></label>
         <label>Company<input name="company" required maxlength="150" autocomplete="organization" placeholder="Company name" aria-describedby="err-company"><span class="err" id="err-company" aria-live="polite"></span></label>
+        <label>Which report?
+          <select name="kind"><option value="cost">Cost X-ray: where our data spend goes</option><option value="dpdp">DPDP X-ray: where our personal data sits</option><option value="both">Both</option></select>
+        </label>
         <label>Current data platform
           <select name="platform">
             <option>Databricks</option><option>Snowflake</option><option>BigQuery</option>
@@ -397,13 +400,13 @@
         <!-- Spam trap: people never see this box, bots fill it in. -->
         <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-msg bad" id="lead-error" role="alert" hidden></div>
-        <button class="btn btn-teal" type="submit" id="lead-btn">Request a Cost X-ray</button>
+        <button class="btn btn-teal" type="submit" id="lead-btn">Request my free X-ray</button>
         <span class="note">We reply within one business day.</span>
       </form>
       <div class="thanks" id="lead-thanks" role="status" tabindex="-1" hidden>
         <div class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
         <h3>Thank you, we got your request.</h3>
-        <p>We'll email you within one business day to set up your free Cost X-ray.</p>
+        <p>We'll email you within one business day to set up your free X-ray.</p>
       </div>
       </div>
     </div>
@@ -454,20 +457,8 @@
   })();
 
   document.getElementById('yr').textContent = new Date().getFullYear();
-  // ===== GOOGLE FORM SETUP: replace the placeholders below (see founder steps) =====
-  // FORM_ID is the long ID from the form's share link: docs.google.com/forms/d/e/<FORM_ID>/viewform
-  // Each ENTRY value is the "entry.NNNN" number from the form's "Get pre-filled link" URL.
-  const GOOGLE_FORM = {
-    FORM_ID: '1FAIpQLSdW85Y1QxuP7ctAws5mpFqdb3C4RoDzhNt9pEu6rLzn0x8oFQ',
-    ENTRY: {
-      name:     'entry.2038479038',
-      email:    'entry.1843502048',
-      company:  'entry.1236749053',
-      platform: 'entry.1396897623',
-      priority: 'entry.1926961552'
-    }
-  };
-  // ===== END OF SETUP =====
+  // The X-ray request goes to Bytewright's own service (the same one as the trial form), where our team sees it.
+  const XRAY_API = 'https://app.bytewrightdata.com/api/v1/xray-requests';
 
   (function(){
     const form = document.getElementById('lead');
@@ -504,29 +495,19 @@
       if (firstBad){ firstBad.focus(); return; }
       if (form.elements.botcheck.checked) return; // likely a bot
 
-      const f = new FormData(form);
-      const body = new URLSearchParams();
-      Object.keys(GOOGLE_FORM.ENTRY).forEach(k => body.append(GOOGLE_FORM.ENTRY[k], String(f.get(k) || '').trim()));
+      const d = Object.fromEntries(['name','email','company','kind','platform','priority'].map(n => [n, String(form.elements[n].value || '').trim()]));
 
       btn.disabled = true; btn.textContent = 'Sending...';
       try {
-        const cfg = JSON.stringify(GOOGLE_FORM);
-        if (cfg.indexOf('REPLACE_WITH') !== -1) throw new Error('Google Form IDs are not set yet.');
-        // Google Forms does not allow the page to read its reply (no CORS), so we send with
-        // mode 'no-cors'. A network failure still throws; a saved entry cannot be confirmed here.
-        await fetch('https://docs.google.com/forms/d/e/' + GOOGLE_FORM.FORM_ID + '/formResponse', {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-          body: body.toString()
-        });
+        const r = await fetch(XRAY_API, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d)});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Something went wrong.');
         form.reset();
         form.hidden = true;
         thanks.hidden = false;
         thanks.focus();
       } catch (err) {
-        console.error('Form send failed:', err);
-        showError("Sorry, we couldn't send your request. Please try again, or email us at hello@bytewrightdata.com.");
+        showError((err.message === 'Failed to fetch' ? "Sorry, we couldn't send your request." : err.message) + ' You can also write to help@bytewrightdata.com.');
       } finally {
         btn.disabled = false; btn.textContent = btnText;
       }
