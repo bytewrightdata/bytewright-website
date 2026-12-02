@@ -339,11 +339,11 @@
           <label>Name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name"><span class="err" id="terr-name" aria-live="polite"></span></label>
           <label>Phone<input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="+91 98xxx xxxxx"><span class="err" id="terr-phone" aria-live="polite"></span></label>
         </div>
-        <label>Work email<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@company.com"><span class="err" id="terr-email" aria-live="polite"></span></label>
+        <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="Work, university or personal email"><span class="err" id="terr-email" aria-live="polite"></span></label>
         <div class="two">
-          <label>Company<input name="company" required maxlength="120" autocomplete="organization" placeholder="Company name"><span class="err" id="terr-company" aria-live="polite"></span></label>
+          <label>Company or university<input name="company" required maxlength="120" autocomplete="organization" placeholder="Where you work or study"><span class="err" id="terr-company" aria-live="polite"></span></label>
           <label>Your role
-            <select name="role"><option>Data / analytics lead</option><option>CTO / engineering</option><option>CIO / CDO</option><option>Compliance / risk</option><option>Finance</option><option>Other</option></select>
+            <select name="role"><option>Data / analytics lead</option><option>Data engineer / analyst</option><option>CTO / engineering</option><option>CIO / CDO</option><option>Compliance / risk</option><option>Finance</option><option>Student</option><option>Faculty / researcher</option><option>Other</option></select>
           </label>
         </div>
         <label>What do you want to try first?
@@ -423,12 +423,11 @@
     const API = 'https://app.bytewrightdata.com/api/v1/trial-requests';
     const form = document.getElementById('trial'), btn = document.getElementById('trial-btn');
     const bad = document.getElementById('trial-error'), thanks = document.getElementById('trial-thanks'), label = btn.textContent;
-    const free = /@(gmail|yahoo|hotmail|outlook|live|icloud|rediffmail|proton|protonmail|aol|zoho)\./i;
     const checks = {
       name: v => v ? '' : 'Please enter your name.',
       phone: v => /^\+?[0-9][0-9 \-]{6,18}[0-9]$/.test(v) ? '' : 'Please enter a phone number.',
-      email: v => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Please enter a valid work email.' : (free.test(v) ? 'Please use your work email.' : ''),
-      company: v => v ? '' : 'Please enter your company name.'
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please enter a valid email, like you@company.com.',
+      company: v => v ? '' : 'Please enter where you work or study.'
     };
     function check(n){ const i = form.elements[n], m = checks[n](i.value.trim());
       document.getElementById('terr-' + n).textContent = m; i.setAttribute('aria-invalid', m ? 'true' : 'false'); return !m; }
