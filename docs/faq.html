@@ -18,68 +18,20 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html" class=on>Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html" class=on>Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html" class=on>Questions and help</a></div>
+<a href="faq.html" class=on>Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
@@ -99,42 +51,16 @@
 
 <h2>Getting set up</h2>
 <h3>Do I need a server?</h3>
-<p>Not for a trial. A laptop with Docker is enough. For a team you will want the agent on a server inside your network. See <a href="install.html">Connect your machine</a>.</p>
+<p>Not for a trial. A laptop is enough. For a team you will want the agent on a server inside your network. See <a href="requirements.html">What you need</a>.</p>
 <h3>Can the agent run on a VM in AWS, Azure or Google Cloud?</h3>
-<p>Yes. The install is the same, and your browser reaches the agent through an SSH tunnel. See <a href="install-cloud.html">Run the agent on a cloud VM</a>.</p>
+<p>Yes. The install is the same, and your browser reaches the agent through an SSH tunnel. See <a href="https://app.bytewrightdata.com/#guides/install-cloud">Run the agent on a cloud VM</a>.</p>
 <h3>Does it work on Windows, macOS and Linux?</h3>
-<p>Yes, anywhere Docker runs. On Windows you use WSL 2. <a href="install.html">Connect your machine</a> has a row for each system.</p>
+<p>Yes, anywhere Docker runs. On Windows you use WSL 2. <a href="https://app.bytewrightdata.com/#guides/install">Connect your machine</a> has a row for each system.</p>
 <h3>Do I need to open my firewall?</h3>
 <p>No inbound ports. The agent needs to reach <code>app.bytewrightdata.com</code> on port 443, outbound.</p>
 <h3>How do I add my colleagues?</h3>
-<p>An admin adds them in <a href="users-and-agents.html">Users &amp; AI agents</a>. A trial allows 3 users.</p>
+<p>An admin adds them in <a href="https://app.bytewrightdata.com/#guides/users-and-agents">Users &amp; AI agents</a>. A trial allows 3 users.</p>
 
-<h2>When something goes wrong</h2>
-<div class="tw"><table>
-<tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr>
-<tr><td>"Could not reach your AI agent at …"</td><td>Your browser cannot reach the agent</td><td>Use the machine or network where the agent runs. Check the agent is running.</td></tr>
-<tr><td>Overview shows the agent offline</td><td>The agent stopped or lost its connection</td><td><code>docker compose up -d</code> in the <code>bytewright</code> folder. See <a href="install.html">Connect your machine</a>.</td></tr>
-<tr><td>"Please sign in again"</td><td>Your session ended</td><td>Sign in again. Nothing is lost.</td></tr>
-<tr><td>"The Trial plan allows …"</td><td>You reached a trial limit</td><td>See <a href="trial-limits.html">Trial limits</a>, or ask for an upgrade.</td></tr>
-<tr><td>"This workspace is locked."</td><td>The trial or plan ended</td><td>Ask for an upgrade from Overview. Nothing was deleted.</td></tr>
-<tr><td>"Too many requests. Try again in N seconds."</td><td>Requests came too fast</td><td>Wait that long and try again.</td></tr>
-<tr><td>A column shows XXXX or ***</td><td>It is personal data and your role is analyst</td><td>This is by design. If your work needs full values, ask your admin about the compliance role.</td></tr>
-<tr><td>A job run is "skipped"</td><td>A daily limit, or two jobs were already running</td><td>The run's reason says which. It will run at its next time.</td></tr>
-<tr><td>A data check failed</td><td>The check found rows that break your rule</td><td>Open the run in <a href="graph-view.html">Graph View</a>, fix the data or the rule, then "Rerun from step N".</td></tr>
-<tr><td>A materialized view shows "failed"</td><td>Its SELECT no longer works, often because a source column was renamed</td><td>Read the red message, fix the source or drop and recreate the view. The old result is kept meanwhile.</td></tr>
-<tr><td>Dashboards page is empty</td><td>Superset is still starting</td><td>Wait two minutes and reload.</td></tr>
-<tr><td>Ask Bytewright shows "Coming soon"</td><td>Not switched on for your workspace yet</td><td>Write to us if you want it for your trial.</td></tr>
-</table></div>
-
-<h2>Jobs, views and notebooks</h2>
-<h3>Job or materialized view: which do I use?</h3>
-<p>Use a <b>view</b> for a summary table defined by one SELECT. It keeps itself fresh. Use a <b>job</b> when order and timing matter: build this, then check that, then run the notebook, at 02:00. They work together. See <a href="jobs.html">Jobs</a>.</p>
-<h3>Can a whole pipeline live in one notebook?</h3>
-<p>Yes. Write the cells, click <b>Schedule…</b>, and the notebook runs as a job. Graph View shows each cell's result. See <a href="notebooks.html">Notebooks</a>.</p>
-<h3>Why did my view not refresh?</h3>
-<p>Because none of its source tables changed. That is the point: the skipped refresh is counted as compute saved. Click <b>Rebuild</b> to force one.</p>
-<h3>Are notebook outputs saved?</h3>
-<p>No. Outputs live only in your browser. The code is saved; run it again to see results.</p>
 
 <h2>Trial and plans</h2>
 <h3>How long is the trial?</h3>
@@ -142,12 +68,12 @@
 <h3>What happens when it ends?</h3>
 <p>The workspace locks and nothing is deleted. An upgrade unlocks it. See <a href="trial-limits.html">Trial limits</a>.</p>
 <h3>How much does it cost after the trial?</h3>
-<p>Click <b>Upgrade</b> and pick a plan. Our team contacts you with the details. See <a href="plan-and-settings.html">Plan and settings</a>.</p>
+<p>Click <b>Upgrade</b> and pick a plan. Our team contacts you with the details. See <a href="https://app.bytewrightdata.com/#guides/plan-and-settings">Plan and settings</a>.</p>
 
 <h2>Get help</h2>
 <div class="box"><b>Write to help@bytewrightdata.com</b>
 <p>Tell us your workspace name, which page you were on, and the message you saw. A screenshot helps. Please do not send personal data or passwords.</p>
-<p>Each page in the web app has a <b>? Help</b> link that opens its guide.</p></div>
+<p>In the web app, the <b>Guides</b> page has a guide for every screen. <b>Account → Help for this page</b> opens the right one.</p></div>
 </article>
 <div class="pn"><a href="trial-limits.html"><small>Previous</small>Trial limits</a><span></span></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.

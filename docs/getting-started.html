@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Getting started · Bytewright docs</title>
-<meta name="description" content="Five steps take you from an empty workspace to a working pipeline. The Overview page in the app shows the same five steps and ticks each one off when it is done.">
+<meta name="description" content="Getting started: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,138 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html" class=on>Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html" class=on>Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Getting started</h1>
-<p class="lead">Five steps take you from an empty workspace to a working pipeline. The Overview page in the app shows the same five steps and ticks each one off when it is done.</p>
-<figure><img src="img/overview.png" alt="The Overview page with the Getting started list: two of five steps done">
-<figcaption>The Overview page of a new workspace: the sample-data bar at the top, and the Getting started list. Each step has a button that takes you to the right page and a "How?" link to its guide.</figcaption></figure>
-
-<h2>Your workspace starts with a sample</h2>
-<p>So that no page is empty on day one, a new workspace comes with a small made-up loan book: three raw tables, three cleaned tables, four materialized views, a job, a notebook and a dashboard. It is set up by itself in about a minute after your machine connects. <a href="loan-example.html">The loan example</a> describes every piece.</p>
-<ul>
-  <li><b>Try anything on it.</b> Run queries, open Graph View, run the DPDP X-ray, press Run all in the notebook.</li>
-  <li><b>It does not count toward your plan,</b> and it does not tick the Getting started list. Those steps are for your own data.</li>
-  <li><b>Clear it with one button.</b> An admin clicks <b>Clear sample data</b> in the bar at the top (twice, to confirm). The sample's tables, job, views, notebook and dashboard are removed, your own work is kept, and the bar is gone for good.</li>
-  <li><b>Don't want it at all?</b> Add <code>--no-sample-data</code> to the install command (<code>-NoSampleData</code> on Windows).</li>
-</ul>
-
-<h2>Before you start</h2>
-<ul>
-  <li><b>A sign-in.</b> Bytewright sends your admin a link to set a password. Sign in at <a href="https://app.bytewrightdata.com">app.bytewrightdata.com</a>.</li>
-  <li><b>A machine</b> for the AI agent. For a trial, your own laptop is fine. The install command sets up Docker if it is missing.</li>
-  <li><b>Some data of your own,</b> when you are ready. A CSV or Parquet file is enough. Until then, the sample is there to explore.</li>
-</ul>
-
-<h2>The five steps</h2>
-<ol class="steps">
-<li><b>Connect your machine</b> (admin, about 10 minutes)<br>
-  Copy one command from the web app and run it on your machine. It starts the Bytewright AI agent there. Until an agent is online, nothing can run, because the agent is what touches your data.
-  <br>Guide: <a href="install.html">Connect your machine</a>. The step is ticked when an agent has connected.</li>
-<li><b>Add your first table</b> (admin, 2 minutes)<br>
-  Open <b>Lakehouse</b>, choose a CSV or Parquet file, give the table a name such as <code>raw_loans</code> and click <b>Upload</b>. The file goes from your browser to your agent, not to Bytewright's cloud.
-  <br>Guide: <a href="lakehouse.html">Lakehouse</a>. Ticked when the workspace has one table.</li>
-<li><b>Run a query</b> (anyone, 1 minute)<br>
-  Open <b>SQL editor</b>, type a query and click <b>Run</b>. Try it as an analyst too: names and mobile numbers come back masked.
-  <br>Guide: <a href="sql-editor.html">SQL editor</a>. Ticked after the first query.</li>
-<li><b>Run a DPDP X-ray</b> (anyone, 1 minute)<br>
-  Open <b>DPDP X-ray</b> and click <b>Run DPDP X-ray</b>. You see which tables hold personal data and what to fix before 13 May 2027.
-  <br>Guide: <a href="dpdp-xray.html">DPDP X-ray</a>. Ticked after the first scan.</li>
-<li><b>Build a job or a materialized view</b> (admin, 10 minutes)<br>
-  Turn the raw table into a cleaned one with a job, or make a summary table that keeps itself fresh.
-  <br>Guides: <a href="jobs.html">Jobs</a> and <a href="materialized-views.html">Materialized views</a>. Ticked when the workspace has one job or one view.</li>
-</ol>
-
-<div class="box"><b>Who can do which step</b>
-<p>Steps 1, 2 and 5 change the workspace, so they need an <b>admin</b>. Steps 3 and 4 work for every role. Progress is counted for the whole workspace, so everyone sees the same ticks. <b>Hide</b> removes the list from your own Overview page only.</p></div>
-
-<h2>The same five steps with the loan example</h2>
-<p>Bytewright Lending is a made-up lender with 400 customers. This is what its admin does on day one:</p>
-<div class="tw"><table>
-<tr><th>Step</th><th>What Bytewright Lending does</th></tr>
-<tr><td>1. Connect</td><td>Starts the AI agent on a laptop. Overview shows "AI agent: online".</td></tr>
-<tr><td>2. Add a table</td><td>Uploads three files as <code>raw_customers</code>, <code>raw_loans</code> and <code>raw_repayments</code>.</td></tr>
-<tr><td>3. Query</td><td>Runs <code>SELECT product, count(*) FROM raw_loans GROUP BY product</code>.</td></tr>
-<tr><td>4. DPDP X-ray</td><td>Learns that <code>raw_customers</code> has six personal-data columns, including Aadhaar and PAN.</td></tr>
-<tr><td>5. Pipeline</td><td>Builds the job "Daily loan pipeline", which cleans the three tables every night at 02:00.</td></tr>
-</table></div>
-<p>The full walk-through is in <a href="loan-example.html">The loan example</a>.</p>
-
-<h2>What to do after the five steps</h2>
-<div class="cards">
-  <a href="dashboards.html"><b>Build a dashboard</b><span>Charts on your tables, masked for each viewer's role.</span></a>
-  <a href="notebooks.html"><b>Write a notebook</b><span>SQL, Python and notes in one place.</span></a>
-  <a href="users-and-agents.html"><b>Add your team</b><span>Up to 3 users in a trial.</span></a>
-  <a href="cost-xray.html"><b>Run a Cost X-ray</b><span>Upload a cloud bill and see the waste.</span></a>
-</div>
-
-<div class="box warn"><b>Your trial lasts 15 days</b>
-<p>It starts the day your workspace is created. <a href="trial-limits.html">Trial limits</a> lists what is included and what happens on day 16.</p></div>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/getting-started">Open "Getting started" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="index.html"><small>Previous</small>Welcome</a><a class="nx" href="install.html"><small>Next</small>Connect your machine</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Graph View · Bytewright docs</title>
-<meta name="description" content="Graph View draws your pipelines as pictures. It has three tabs that answer three different questions: how did this run go, where does this data come from, and everything at once.">
+<meta name="description" content="Graph View: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,145 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html" class=on>Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html" class=on>Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Graph View</h1>
-<p class="lead">Graph View draws your pipelines as pictures. It has three tabs that answer three different questions: how did this run go, where does this data come from, and everything at once.</p>
-<h2>The three tabs</h2>
-<div class="tw"><table>
-<tr><th>Tab</th><th>The question it answers</th><th>What it draws</th></tr>
-<tr><td><b>Job run</b></td><td>"What happened in last night's run?"</td><td>One job's steps, left to right, for one run you pick</td></tr>
-<tr><td><b>Data lineage</b></td><td>"Where does this table come from, and who uses it?"</td><td>All tables and views, with arrows from source to result</td></tr>
-<tr><td><b>Full detail</b></td><td>"Show me both together."</td><td>Steps, tables and views in one large graph</td></tr>
-</table></div>
-<p>The first two cover most needs. Start there.</p>
-
-<h2>Job run</h2>
-<figure><img src="img/graph-run.png" alt="The Job run tab: seven steps of the Daily loan pipeline as boxes joined by arrows, all green">
-<figcaption>One run of "Daily loan pipeline". Seven boxes, one per step, in the order they ran.</figcaption></figure>
-<ol class="steps">
-<li>Open <b>Graph View</b>. The <b>Job run</b> tab is shown first.</li>
-<li>Pick a <b>Job</b> and a <b>Run</b> at the top. The latest run is chosen for you.</li>
-<li>Read the boxes from left to right, following the arrows. Each one shows what kind of step it is, its name, its status and how long it took.</li>
-<li>Click a box for detail: the error message if it failed, and for a notebook step, a line for <b>each cell</b> with its status and time.</li>
-</ol>
-<div class="tw"><table>
-<tr><th>Colour</th><th>Meaning</th></tr>
-<tr><td>Green</td><td>The step succeeded</td></tr>
-<tr><td>Red</td><td>The step failed. The run stopped here.</td></tr>
-<tr><td>Amber</td><td>Running or queued</td></tr>
-<tr><td>Grey</td><td>Not run: skipped, or after a failed step</td></tr>
-</table></div>
-<p><b>Run</b> starts the job again from here. <b>Schedule</b> takes you to the job's form. You can also get here from the Jobs page with the <b>Graph</b> link on a job.</p>
-
-<h3>Loan example</h3>
-<p>Suppose the "outstanding is between 0 and the loan amount" check fails one night. The first four boxes are green, the fifth is red with the message that the check found rows, and boxes six and seven are grey. In a glance you know the cleaned tables were rebuilt, the check caught bad data, and the view and notebook were left alone.</p>
-
-<h2>Data lineage</h2>
-<figure><img src="img/graph-lineage.png" alt="The Data lineage tab: raw tables on the left, cleaned tables in the middle, materialized views on the right">
-<figcaption>Lineage for the loan example. Raw tables feed cleaned tables, which feed the views.</figcaption></figure>
-<p>Lineage means "the family tree of your data". This tab is not about one run. It shows how things are wired, all the time.</p>
-<ul>
-  <li><b>Each box is a table or a view.</b> Four columns, left to right: raw, cleaned, business-ready, and views built on other views. Materialized views are marked in purple.</li>
-  <li><b>Each arrow means "is built from".</b> An arrow from <code>raw_loans</code> to <code>loans</code> means <code>loans</code> is made by reading <code>raw_loans</code>.</li>
-  <li><b>Each box says how it is made:</b> "uploaded by …", a job and step number, or "materialized view" with how it refreshes. It also shows rows and personal-data columns.</li>
-  <li><b>Click a box</b> to light up everything it depends on and everything built from it. A line above the graph says what it is built from, what it feeds, and <b>what else reads it</b>.</li>
-  <li><b>A small badge</b> such as "3 readers" counts the notebooks and job checks that read the table.</li>
-</ul>
-
-<p>You do not draw this picture. Bytewright works it out from your jobs, views and notebooks, and keeps it up to date.</p>
-
-<h3>Loan example</h3>
-<p>Click <code>mart_city_risk_ranking</code>, as in the picture. The line above the graph says it is a materialized view that refreshes when a source changes, built from <code>mart_loan_book_by_city</code>, and also read by the notebook "Loan portfolio review". The tables it does not depend on fade out. Follow the arrows back and you reach <code>loans</code> and <code>customers</code>, then <code>raw_loans</code> and <code>raw_customers</code>.</p>
-<p>This answers two everyday questions:</p>
-<ul>
-  <li><b>"This number looks wrong. Where did it come from?"</b> Follow the arrows to the left.</li>
-  <li><b>"If I change <code>loans</code>, what else is affected?"</b> Follow the arrows to the right.</li>
-</ul>
-
-<h2>Job run or Data lineage?</h2>
-<div class="tw"><table>
-<tr><th></th><th>Job run</th><th>Data lineage</th></tr>
-<tr><td>Shows</td><td>Steps (actions)</td><td>Tables and views (data)</td></tr>
-<tr><td>About</td><td>One run, at one time</td><td>The whole workspace, as it is wired</td></tr>
-<tr><td>Covers</td><td>One job</td><td>Every job, view and notebook</td></tr>
-<tr><td>Use it to</td><td>See what failed and how long steps took</td><td>Trace where data comes from and who uses it</td></tr>
-</table></div>
-
-<h2>Full detail</h2>
-<p>Steps, tables and views drawn together for one job and run, with a legend for the colours. <b>Fit</b> brings the whole graph into view. It is useful for a large pipeline once you know the other two tabs.</p>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Lineage of dashboards is not shown yet.</b> Charts that read a view do not appear as readers.</li>
-  <li><b>Nothing here reads your data.</b> The pictures come from definitions, statuses and counts that Bytewright's cloud already has.</li>
-  <li><b>The page updates by itself</b> while a run is in progress.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/graph-view">Open "Graph View" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="materialized-views.html"><small>Previous</small>Materialized views</a><a class="nx" href="dpdp-xray.html"><small>Next</small>DPDP X-ray</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

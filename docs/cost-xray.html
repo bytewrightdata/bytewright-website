@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cost X-ray · Bytewright docs</title>
-<meta name="description" content="Upload a billing export from Databricks, Snowflake, AWS or BigQuery and get a report on where the money goes and where it is wasted.">
+<meta name="description" content="Cost X-ray: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,136 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html" class=on>Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html" class=on>Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Cost X-ray</h1>
-<p class="lead">Upload a billing export from Databricks, Snowflake, AWS or BigQuery and get a report on where the money goes and where it is wasted.</p>
-<h2>What it is</h2>
-<p>A Cost X-ray reads the bill you already pay to another data platform and looks for known kinds of waste. It is useful before you move anything: you see what you could save, and where.</p>
-<p>You do not need to move data to Bytewright to use it, and it does not need your AI agent.</p>
-
-<h2>What you need: a billing export</h2>
-<p>A billing export is a file your platform can produce that lists what was used and what it cost. It is a CSV file (it may be compressed as <code>.gz</code>).</p>
-<div class="tw"><table>
-<tr><th>Platform</th><th>What to export</th></tr>
-<tr><td>Databricks</td><td>Billable usage from the system billing tables</td></tr>
-<tr><td>Snowflake</td><td>Warehouse metering and query history from the account usage views</td></tr>
-<tr><td>AWS</td><td>The Cost and Usage Report (CUR)</td></tr>
-<tr><td>BigQuery</td><td>The billing export and job history</td></tr>
-<tr><td>Any other</td><td>A file in the open FOCUS billing format</td></tr>
-</table></div>
-<p>We have a ready-made query for each platform that produces the right file. Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a> and we will send the one you need.</p>
-
-<h2>See a sample first</h2>
-<p>No export to hand? On the Cost X-ray page click <b>See a sample report</b>. It builds a report from a made-up bill for the platform you picked, so you can see what you will get. It does not use up your daily reports.</p>
-
-<h2>How to run it</h2>
-<ol class="steps">
-<li>Open <b>Cost X-ray</b>.</li>
-<li>Choose the <b>platform</b> the file came from.</li>
-<li>Click <b>Choose file</b> and pick the export.</li>
-<li>Type a company name for the report's heading (optional).</li>
-<li>Click <b>Make the report</b>. The report appears on the page in a few seconds. Use your browser's print to save it as a PDF.</li>
-</ol>
-
-<h2>What the report shows</h2>
-<div class="tw"><table>
-<tr><th>Section</th><th>Meaning</th></tr>
-<tr><td>Where the money is wasted</td><td>A list of findings, each with what was seen and an estimated monthly saving</td></tr>
-<tr><td>Cost by platform, team and service</td><td>Where the bill goes</td></tr>
-<tr><td>Top resources and top scheduled jobs</td><td>The costliest clusters, warehouses and jobs</td></tr>
-<tr><td>Most repeated queries</td><td>Queries run again and again with the same result: good candidates for a cache or a materialized view</td></tr>
-<tr><td>How to read this report, Assumptions</td><td>What the estimates are based on</td></tr>
-</table></div>
-
-<h3>The kinds of waste it looks for</h3>
-<p>For example: compute left running at night and on weekends, machines much larger than their work, and the same query paid for many times.</p>
-
-<div class="box warn"><b>Savings are estimates</b>
-<p>The figures come from the export and stated assumptions. Where the file has no price, the report uses an example price and marks it as illustrative. Replace those with your contracted rates before quoting a number. A pilot measures the real saving.</p></div>
-
-<h2>How it works, and where the file goes</h2>
-<p>This is the one feature where a file goes to Bytewright's cloud.</p>
-<div class="box priv"><b>What leaves your network</b>
-<p>The billing export is sent to Bytewright's cloud, read once to make the report, and not kept. The report itself is shown in your browser and is not stored either.</p>
-<p>A billing export holds costs and usage: cluster names, job names, hours, amounts. It does not hold your customers' data. Have a look at the file before you upload it, and remove any column you would rather not share.</p></div>
-
-<h3>Loan example</h3>
-<p>Before its trial, Bytewright Lending uploads three months of Databricks usage. The report shows two all-purpose clusters running through the night, and the nightly loan job running on one of them. Two findings, "running off-hours" and "jobs on costly compute", make up most of the estimated saving. That tells the team which workload to move first in a pilot.</p>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Trial limits:</b> 3 reports a day, files up to 200 MB.</li>
-  <li><b>One at a time.</b> A workspace can make one report at once. If the service is busy you are asked to try again in a moment.</li>
-  <li><b>It is logged.</b> The Audit log shows "made a report" with the platform.</li>
-  <li><b>No workspace yet?</b> You can ask for a free Cost X-ray on the <a href="../#contact">website</a>, and our team runs it with you.</li>
-  <li><b>Azure and Microsoft Fabric</b> are planned next.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/cost-xray">Open "Cost X-ray" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="cost-dashboard.html"><small>Previous</small>Cost dashboard</a><a class="nx" href="users-and-agents.html"><small>Next</small>Users and AI agents</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

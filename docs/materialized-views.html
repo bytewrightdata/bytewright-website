@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Materialized views · Bytewright docs</title>
-<meta name="description" content="A materialized view is a summary table defined by one SELECT. Bytewright builds it, stores the result, and rebuilds it only when the tables it reads have changed.">
+<meta name="description" content="Materialized views: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,164 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html" class=on>Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html" class=on>Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Materialized views</h1>
-<p class="lead">A materialized view is a summary table defined by one SELECT. Bytewright builds it, stores the result, and rebuilds it only when the tables it reads have changed.</p>
-<figure><img src="img/views.png" alt="The Materialized views page listing four views with refresh counts and compute saved">
-<figcaption>The four views of the loan example, with how often each was refreshed and how often a refresh was skipped.</figcaption></figure>
-
-<h2>What it is, and why use one</h2>
-<p>Say your dashboard shows "outstanding by city". Without a view, every time someone opens the dashboard the engine joins <code>loans</code> to <code>customers</code> and adds everything up again. With a materialized view, that sum is worked out once and saved as a small table (eight rows, one per city). The dashboard reads the small table.</p>
-<ul>
-  <li><b>Faster:</b> charts and queries read a few rows instead of the whole table.</li>
-  <li><b>Cheaper:</b> the heavy query runs once per change, not once per viewer. And when nothing changed, it does not run at all.</li>
-  <li><b>Always in step:</b> you never forget to rebuild it.</li>
-</ul>
-<p>A view behaves like any table: you can query it, chart it, and build other views on it.</p>
-
-<h2>Create a view</h2>
-<p>Admins only.</p>
-<ol class="steps">
-<li>Open <b>Materialized views</b> and go to <b>New materialized view</b>.</li>
-<li>Type a name. Start it with <code>mart_</code> so it shows as business-ready in the Lakehouse.</li>
-<li>Choose how it refreshes (see the table below).</li>
-<li>Type the SELECT that defines it.</li>
-<li>Click <b>Create and build</b>. Bytewright runs the SELECT once and stores the result. The view appears in the list with status <b>fresh</b>.</li>
-</ol>
-<p>You can also type <code>CREATE MATERIALIZED VIEW name AS SELECT …</code> in the <a href="sql-editor.html">SQL editor</a> or in a notebook's SQL cell.</p>
-
-<h2>The three ways to refresh</h2>
-<div class="tw"><table>
-<tr><th>Mode</th><th>When it refreshes</th><th>Use it when</th></tr>
-<tr><td><b>Refresh on change</b></td><td>By itself, soon after a table it reads has changed.</td><td>Most views. You want it right, and do not care about the exact time.</td></tr>
-<tr><td><b>On a schedule</b></td><td>At the times you set, for example <code>0 6 * * *</code> for 06:00 daily. Still skipped if nothing changed.</td><td>A report that must be ready at a fixed time.</td></tr>
-<tr><td><b>Manual</b></td><td>Only when someone clicks <b>Refresh</b>, or a job step refreshes it.</td><td>You want a job to control exactly when it is rebuilt.</td></tr>
-</table></div>
-
-<h2>Refreshed only when needed</h2>
-<p>Bytewright keeps watch on the tables a view reads. If none of them changed, the refresh is <b>skipped</b>, and the page counts it under "skipped (nothing changed)". If one changed, the view is rebuilt. No rows are read to decide this.</p>
-<div class="box"><b>"Compute saved"</b>
-<p>Each skipped refresh is work that did not have to run. The page adds up an estimate of what those runs would have cost. The price used is illustrative until your own rates are set.</p></div>
-
-<h2>What you see for each view</h2>
-<div class="tw"><table>
-<tr><th>On the card</th><th>Meaning</th></tr>
-<tr><td>on change / schedule: … / manual</td><td>Its refresh mode</td></tr>
-<tr><td>fresh</td><td>Up to date with its sources</td></tr>
-<tr><td>failed (with a red message)</td><td>The last refresh did not work. The old result is kept.</td></tr>
-<tr><td>rows, refreshes, skipped, compute saved</td><td>Its size and history in numbers</td></tr>
-<tr><td>reads …</td><td>The tables and views it depends on</td></tr>
-<tr><td>Definition and history</td><td>Its SELECT, and a log of every refresh, skip and failure with the reason</td></tr>
-</table></div>
-<p><b>Refresh</b> checks the sources and rebuilds if needed. <b>Rebuild</b> rebuilds even if nothing changed. <b>Drop</b> removes the view and its table; click twice to confirm.</p>
-
-<h3>Loan example</h3>
-<p>The first view, "refresh on change":</p>
-<pre><code>-- mart_loan_book_by_city
-SELECT c.city, c.state, count(*) AS loans, count(DISTINCT l.customer_id) AS customers,
-       sum(l.outstanding) AS outstanding,
-       sum(CASE WHEN l.days_past_due &gt; 0 THEN l.outstanding ELSE 0 END) AS overdue_outstanding,
-       sum(CASE WHEN l.days_past_due &gt; 90 THEN 1 ELSE 0 END) AS npa_loans
-FROM loans l JOIN customers c ON l.customer_id = c.customer_id
-GROUP BY c.city, c.state</code></pre>
-<p>The second view reads the first. A view on a view:</p>
-<pre><code>-- mart_city_risk_ranking
-SELECT city, state, loans, outstanding,
-       round(100.0 * overdue_outstanding / outstanding, 1) AS overdue_percent,
-       round(100.0 * npa_loans / loans, 1) AS npa_percent
-FROM mart_loan_book_by_city</code></pre>
-<p>What happens each night:</p>
-<ol>
-  <li>02:00. The job rebuilds <code>customers</code> and <code>loans</code>.</li>
-  <li>Bytewright sees that <code>loans</code> changed and refreshes <code>mart_loan_book_by_city</code> and <code>mart_overdue_by_product</code>.</li>
-  <li>That changes <code>mart_loan_book_by_city</code>, so <code>mart_city_risk_ranking</code> refreshes next.</li>
-  <li>06:00. <code>mart_collections_by_month</code> is on a schedule, so it refreshes now. If no repayments arrived, it is skipped.</li>
-</ol>
-<p>During the day nothing changes, so nothing is rebuilt, however many people open the dashboard.</p>
-
-<h2>Views and jobs</h2>
-<p>A view set to "refresh on change" does not need a job. Use the job step <b>Refresh a materialized view</b> only when a later step of the same job must read the view straight away. <a href="jobs.html">Jobs</a> explains this with the example.</p>
-
-<h2>See the chain, chart the result</h2>
-<ul>
-  <li><a href="graph-view.html">Graph View</a>, tab <b>Data lineage</b>, draws which tables feed which views.</li>
-  <li>To chart a view, add it as a dataset in <a href="dashboards.html">Dashboards</a>.</li>
-  <li>To read its data, <code>SELECT * FROM mart_city_risk_ranking</code> in the SQL editor.</li>
-</ul>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Trial limits:</b> 5 views, schedules no more often than hourly.</li>
-  <li><b>Masking carries through.</b> If a view selects a personal-data column, that column is labelled and masked in the view too.</li>
-  <li><b>The definition is saved as code</b> by Bytewright's cloud. The rows it produces stay on your side.</li>
-  <li><b>Everyone can read</b> a view and see the list. Only admins create, refresh and drop.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/materialized-views">Open "Materialized views" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="jobs.html"><small>Previous</small>Jobs</a><a class="nx" href="graph-view.html"><small>Next</small>Graph View</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DPDP X-ray · Bytewright docs</title>
-<meta name="description" content="One click shows where personal data sits in your tables, who has seen it unmasked, and the gaps to close before the Digital Personal Data Protection Act applies in full on 13 May 2027.">
+<meta name="description" content="DPDP X-ray: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,150 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html" class=on>DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html" class=on>DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>DPDP X-ray</h1>
-<p class="lead">One click shows where personal data sits in your tables, who has seen it unmasked, and the gaps to close before the Digital Personal Data Protection Act applies in full on 13 May 2027.</p>
-<figure><img src="img/dpdp.png" alt="The DPDP X-ray result: days left, tables with personal data, gaps to close, and where personal data sits">
-<figcaption>The X-ray for the loan example.</figcaption></figure>
-
-<h2>What it is</h2>
-<p>India's DPDP Act asks every company that holds personal data to know where it is, limit who sees it, and be able to show both. The DPDP X-ray is a readiness check of your Bytewright workspace against those needs. It takes a few seconds.</p>
-<div class="box warn"><b>An engineering view, not legal advice</b>
-<p>The X-ray tells you what is in your tables and how it is being accessed. It does not replace advice from your legal or compliance team on what the Act requires of your company.</p></div>
-
-<h2>How to run it</h2>
-<ol class="steps">
-<li>Open <b>DPDP X-ray</b>.</li>
-<li>Click <b>Run DPDP X-ray</b>. The result appears on the page.</li>
-<li>Click <b>Open full report</b> for a longer report you can print or save as PDF from your browser.</li>
-</ol>
-<p>Every role can run it.</p>
-
-<h2>How to read the result</h2>
-<h3>The four numbers</h3>
-<div class="tw"><table>
-<tr><th>Number</th><th>Meaning</th></tr>
-<tr><td>Days to 13 May 2027</td><td>Time left before full compliance is required</td></tr>
-<tr><td>Tables with personal data</td><td>For example "2 of 10": two of your ten tables hold personal data</td></tr>
-<tr><td>Personal-data columns</td><td>How many columns across all tables</td></tr>
-<tr><td>Rows holding personal data</td><td>The total rows in those tables: roughly, how many records about people you hold</td></tr>
-</table></div>
-
-<h3>Gaps to close</h3>
-<p>A list of findings, most serious first. Each has a coloured dot, what was found, and a suggested action after the arrow.</p>
-<div class="tw"><table>
-<tr><th>Level</th><th>Examples of what it finds</th></tr>
-<tr><td><b>High</b> (red)</td><td>Full Aadhaar numbers stored in a table. Sensitive personal data. Personal data typed into free-text fields.</td></tr>
-<tr><td><b>Medium</b> (amber)</td><td>The same personal data copied across several tables. Personal-data tables with no owner. Free-text fields that may hide personal data.</td></tr>
-<tr><td><b>Info</b> (green)</td><td>Who saw personal data unmasked, and how often.</td></tr>
-</table></div>
-
-<h3>Where personal data sits</h3>
-<p>One row per table that holds personal data: its rows, which columns and of what kind, and its owner.</p>
-
-<h3>Loan example</h3>
-<p>Bytewright Lending's X-ray shows:</p>
-<ul>
-  <li><b>2 of 10 tables</b> hold personal data: <code>raw_customers</code> and <code>customers</code>, with six columns each.</li>
-  <li><b>12 personal-data columns</b> and <b>800 rows</b> holding personal data (400 in each table).</li>
-  <li><b>High:</b> "Full Aadhaar numbers stored in 2 table(s)". Action: tokenise or vault them, and keep only the last 4 digits where the full number is not needed.</li>
-  <li><b>Medium:</b> "Personal data copied across tables", because <code>customers</code> is a cleaned copy of <code>raw_customers</code>. Action: reduce copies and point reports at one governed source.</li>
-  <li><b>Medium:</b> "Personal-data tables with no owner". Action: name an accountable owner for each table.</li>
-  <li><b>Info:</b> "People who saw personal data unmasked": the admin, with the number of queries. Action: confirm each role needs full access.</li>
-</ul>
-<p>The four <code>mart_</code> views do not appear, because they hold totals by city and product, not people. That is a good pattern: analysts and dashboards work on the views and never touch personal data.</p>
-
-<h2>How it works</h2>
-<p>The X-ray uses two things Bytewright's cloud already has:</p>
-<ul>
-  <li><b>The <a href="catalog.html">Catalog</a>:</b> which columns are labelled as personal data and how many rows each table has. Those labels come from counts your AI agent took on your side.</li>
-  <li><b>The <a href="audit-log.html">Audit log</a>:</b> who ran queries that returned personal data unmasked.</li>
-</ul>
-<div class="box priv"><b>Do you share your data with Bytewright for this?</b>
-<p>No. The X-ray is built from names, labels and counts. No personal data leaves your network to make it.</p></div>
-
-<h2>What Bytewright already does for you</h2>
-<div class="tw"><table>
-<tr><th>Need</th><th>How Bytewright covers it</th></tr>
-<tr><td>Know where personal data is</td><td>Columns are labelled automatically when a table arrives</td></tr>
-<tr><td>Limit who sees it</td><td>Masked for analysts everywhere: SQL, notebooks, dashboards</td></tr>
-<tr><td>Show who saw it</td><td>Each unmasked view is in the Audit log, which cannot be quietly changed</td></tr>
-<tr><td>Keep it in India, under your control</td><td>Data stays in your own cloud; Bytewright's cloud never receives rows</td></tr>
-</table></div>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Trial limit:</b> 5 scans a day.</li>
-  <li><b>It covers tables in this workspace.</b> Data in systems you have not connected is not seen.</li>
-  <li><b>Run it again after changes</b> (a new table, a dropped column) to see the gap list move.</li>
-  <li><b>Want a DPDP X-ray before a trial?</b> Ask for one on the <a href="../#contact">website</a>.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/dpdp-xray">Open "DPDP X-ray" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="graph-view.html"><small>Previous</small>Graph View</a><a class="nx" href="audit-log.html"><small>Next</small>Audit log</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

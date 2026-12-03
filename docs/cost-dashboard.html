@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cost dashboard · Bytewright docs</title>
-<meta name="description" content="What your queries on Bytewright cost, and who and what is spending. It compares the cost with running the same queries on a warehouse that is always switched on.">
+<meta name="description" content="Cost dashboard: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,131 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html" class=on>Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html" class=on>Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Cost dashboard</h1>
-<p class="lead">What your queries on Bytewright cost, and who and what is spending. It compares the cost with running the same queries on a warehouse that is always switched on.</p>
-<figure><img src="img/cost.png" alt="The Cost dashboard with totals and cost by team, engine and person">
-<figcaption>The Cost dashboard for the loan example.</figcaption></figure>
-
-<h2>What it is</h2>
-<p>Most data platforms send one bill at the end of the month. By then it is too late to ask who ran what. This page shows cost as it happens, split by team, person and engine, so you can see a costly habit in the week it starts.</p>
-
-<div class="box warn"><b>The rupee figures are illustrative for now</b>
-<p>Bytewright does not yet know what your compute really costs you. The page uses example prices so you can see the shape: who uses most, and the gap to an always-on warehouse. In a pilot the prices are replaced with your own measured rates.</p></div>
-
-<h2>How to read it</h2>
-<h3>The four numbers</h3>
-<div class="tw"><table>
-<tr><th>Number</th><th>Meaning</th></tr>
-<tr><td>Queries (last 30 days)</td><td>How many queries ran, from every source: SQL editor, notebooks, dashboards, jobs</td></tr>
-<tr><td>Cost on Bytewright</td><td>The estimated cost of those queries, paying only while each one runs</td></tr>
-<tr><td>Same queries on an always-on warehouse</td><td>The estimated cost if a warehouse had been left running to serve them. This is the "baseline".</td></tr>
-<tr><td>Refused / failed</td><td>Queries stopped by a rule, and queries that hit an error</td></tr>
-</table></div>
-
-<h3>The tables</h3>
-<ul>
-  <li><b>By team (role):</b> cost split by admin, analyst and compliance.</li>
-  <li><b>By engine:</b> cost for each engine that ran queries.</li>
-  <li><b>By person:</b> who ran the most, and what it cost.</li>
-  <li><b>Recent queries:</b> one line per query with time, user, kind, engine, status, rows, time taken, cost and a query code.</li>
-</ul>
-<p>Each table has two money columns: <b>cost</b> (on Bytewright) and <b>baseline</b> (always-on warehouse). The difference is the saving.</p>
-
-<h2>How it works</h2>
-<p>Your AI agent reports how long each query took, and Bytewright turns that into a cost. The baseline assumes a warehouse that is billed for every hour, busy or not.</p>
-<div class="box priv"><b>What is a "query code"?</b>
-<p>Bytewright's cloud does not keep the text of your queries. It keeps a short code in its place, so you can see that one query ran 200 times without anyone storing what it said.</p></div>
-
-<h3>Loan example</h3>
-<p>After a week, Bytewright Lending's page shows most queries coming from the dashboard, not from people typing SQL. Because the dashboard's charts read the small <a href="materialized-views.html">materialized views</a>, each of those queries takes a few milliseconds, and the cost stays low even as more people open it.</p>
-
-<h2>Who sees what</h2>
-<div class="tw"><table>
-<tr><th>Role</th><th>Sees</th></tr>
-<tr><td>admin, compliance</td><td>Everyone in the workspace</td></tr>
-<tr><td>analyst</td><td>Their own queries</td></tr>
-</table></div>
-
-<h2>How this differs from Cost X-ray</h2>
-<div class="tw"><table>
-<tr><th></th><th>Cost dashboard</th><th><a href="cost-xray.html">Cost X-ray</a></th></tr>
-<tr><td>Looks at</td><td>Work done on Bytewright</td><td>Your bill from another platform: Databricks, Snowflake, AWS, BigQuery</td></tr>
-<tr><td>Data comes from</td><td>Your workspace's own usage</td><td>A billing export you upload</td></tr>
-<tr><td>Answers</td><td>"What are we spending here, and who?"</td><td>"Where is money wasted on what we use today?"</td></tr>
-</table></div>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>It covers the last 30 days.</b></li>
-  <li><b>Materialized views have their own saving figure,</b> "compute saved", on the Materialized views page.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/cost-dashboard">Open "Cost dashboard" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="audit-log.html"><small>Previous</small>Audit log</a><a class="nx" href="cost-xray.html"><small>Next</small>Cost X-ray</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

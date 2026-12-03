@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What you need · Bytewright docs</title>
+<meta name="description" content="What to have ready before you connect a machine to your workspace: the machine, the systems it can run on, and the one network rule.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="../">bytewright<i></i><span>Docs</span></a>
+  <nav><a href="../">Website</a><a href="faq.html">Help</a><a class="cta" href="https://app.bytewrightdata.com">Sign in</a></nav>
+</div></header>
+<div class="shell">
+<aside>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
+<a href="index.html">Welcome</a>
+<a href="requirements.html" class=on>What you need</a>
+<a href="security.html">What leaves your network</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
+<a href="index.html">Welcome</a>
+<a href="requirements.html" class=on>What you need</a>
+<a href="security.html">What leaves your network</a>
+<a href="trial-limits.html">Trial limits</a>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
+</aside>
+<main>
+<article>
+<h1>What you need</h1>
+<p class="lead">What to have ready before you connect a machine to your workspace: the machine, the systems it can run on, and the one network rule.</p>
+<h2>In short</h2>
+<p>Bytewright's AI agent runs on your side, next to your data. You start it with one command that you copy from your workspace. This page lists what that machine needs.</p>
+
+<h2>The machine</h2>
+<ul>
+  <li><b>Size:</b> we suggest 8 GB of RAM, 2 CPU cores and 10 GB of free disk.</li>
+  <li><b>Administrator rights</b> on it (<code>sudo</code> on Linux, "Run as administrator" on Windows), only if Docker has to be installed.</li>
+  <li><b>An admin sign-in</b> to your workspace, to copy the install command.</li>
+</ul>
+<p>You do not need to install Docker first. The install command sets it up when it is missing, after asking you.</p>
+
+<h2>Where it can run</h2>
+<div class="tw"><table>
+<tr><th>Where</th><th>Good for</th></tr>
+<tr><td>Your own laptop</td><td>A trial. Nothing else to set up.</td></tr>
+<tr><td>A virtual machine in AWS, Azure or Google Cloud</td><td>Jobs that run at night, and data that already sits in your cloud.</td></tr>
+<tr><td>A server for a whole team, or Kubernetes</td><td>A team. Write to us and we set it up with you.</td></tr>
+</table></div>
+
+<h2>Which systems it runs on</h2>
+<div class="tw"><table>
+<tr><th>System</th><th>Notes</th></tr>
+<tr><td><b>Linux</b> (Ubuntu, Debian, AlmaLinux and the Red Hat family, Amazon Linux)</td><td>Servers and cloud VMs. Scheduled jobs run at any hour.</td></tr>
+<tr><td><b>macOS</b></td><td>Uses Docker Desktop for Mac.</td></tr>
+<tr><td><b>Windows 10 or 11</b></td><td>Uses Docker Desktop with WSL 2.</td></tr>
+</table></div>
+<p><b>Laptops sleep.</b> Scheduled jobs run only while the laptop is on and Docker is running. For jobs that must run at night, use a server or a cloud VM.</p>
+
+<h2>The network rule</h2>
+<div class="box priv"><b>One outbound rule</b>
+<p>The machine must be able to reach <code>app.bytewrightdata.com</code> on port 443 (HTTPS), outbound. Bytewright never connects in to your network, so you do not open any inbound port to the internet.</p></div>
+<p>The full list of what crosses that connection is in <a href="security.html">What leaves your network</a>.</p>
+
+<h2>Next</h2>
+<p>Sign in, open <b>Guides</b> in the menu and follow <a href="https://app.bytewrightdata.com/#guides/install">Connect your machine</a>. It takes a few minutes.</p>
+</article>
+<div class="pn"><a href="index.html"><small>Previous</small>Welcome</a><a class="nx" href="security.html"><small>Next</small>What leaves your network</a></div>
+<footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
+  All examples use made-up data: no real people or companies.</footer>
+</main>
+</div>
+</body>
+</html>

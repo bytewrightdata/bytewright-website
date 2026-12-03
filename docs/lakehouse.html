@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lakehouse · Bytewright docs</title>
-<meta name="description" content="The Lakehouse page shows every table you have, grouped from raw to business-ready, and is where you bring data in: upload a file or import from a database.">
+<meta name="description" content="Lakehouse: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,126 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html" class=on>Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html" class=on>Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Lakehouse</h1>
-<p class="lead">The Lakehouse page shows every table you have, grouped from raw to business-ready, and is where you bring data in: upload a file or import from a database.</p>
-<figure><img src="img/lakehouse.png" alt="The Lakehouse page showing raw, cleaned and business-ready tables for the loan example">
-<figcaption>The loan example: three raw tables, three cleaned tables and four business-ready views.</figcaption></figure>
-
-<h2>What it is</h2>
-<p>A lakehouse is a place where data lives as plain files in open formats, but behaves like database tables you can query with SQL. In Bytewright the files sit on your side: on your AI agent's disk in a trial, or in your own object storage (as Apache Iceberg tables) in a full setup. The page says which one at the top right: "Stored in: …".</p>
-
-<h2>The three columns</h2>
-<p>Bytewright sorts tables into three groups by the start of their name. You choose the group by how you name the table.</p>
-<div class="tw"><table>
-<tr><th>Group</th><th>Name starts with</th><th>Meaning</th><th>Loan example</th></tr>
-<tr><td>Raw</td><td><code>raw_</code>, <code>bronze_</code>, <code>landing_</code></td><td>As it arrived from the source. Not yet checked.</td><td><code>raw_loans</code></td></tr>
-<tr><td>Cleaned</td><td>anything else</td><td>Checked, typed and joined. Safe to analyse.</td><td><code>loans</code></td></tr>
-<tr><td>Business-ready</td><td><code>mart_</code>, <code>gold_</code>, <code>rpt_</code></td><td>Summaries and reports people use directly.</td><td><code>mart_loan_book_by_city</code></td></tr>
-</table></div>
-<p>Each table card shows its rows, size, number of columns, where it came from ("uploaded by …", "job: …" or "materialized view") and when it was last updated. A red badge such as <b>6 personal</b> means six columns hold personal data. Click a card to open the table in the <a href="catalog.html">Catalog</a>.</p>
-<p>The four numbers at the top are totals for the workspace: tables, rows, size, and tables with personal data.</p>
-
-<h2>Upload a file</h2>
-<p>Admins only. CSV or Parquet.</p>
-<ol class="steps">
-<li>Under <b>Connect data</b>, click <b>Choose file</b> and pick the file.</li>
-<li>Check the table name. Bytewright suggests <code>raw_</code> plus the file name. Use lower-case letters, digits and underscores.</li>
-<li>Tick <b>Replace the table if it exists</b> only if you want to overwrite a table of the same name.</li>
-<li>Click <b>Upload</b>. After a few seconds the table appears in the Raw column and in the Catalog, with personal-data columns already labelled.</li>
-</ol>
-<div class="box priv"><b>Where the file goes</b>
-<p>From your browser straight to your AI agent, where it becomes a table. Bytewright's cloud receives only the table's name and the file's size.</p></div>
-
-<h3>Loan example</h3>
-<p>Bytewright Lending uploads three files and names them <code>raw_customers</code>, <code>raw_loans</code> and <code>raw_repayments</code>. They land in the Raw column. <code>raw_customers</code> gets the badge "6 personal".</p>
-
-<h2>Import from a database</h2>
-<p>Admins only. Copies tables from Postgres or MySQL into the lakehouse, once or on a schedule.</p>
-<ol class="steps">
-<li>On the machine where the agent runs, set an environment variable that holds the connection string, for example <code>BW_CONN_CORE</code>. The string stays there.</li>
-<li>On the Lakehouse page click <b>Set up an import job</b>. This opens a new job with one "Import from a database" step already filled in.</li>
-<li>Check the fields: the variable's name, the schema (for example <code>public</code>), a prefix for the new tables (for example <code>raw_</code>), and, if you want only some tables, their names separated by commas.</li>
-<li>Choose when it runs (the form suggests every day at 02:00) and click <b>Save</b>. Use <b>Run now</b> to do the first import straight away.</li>
-</ol>
-<p>More on schedules and steps in <a href="jobs.html">Jobs</a>.</p>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Trial limits:</b> 30 tables, files up to 100 MB, and 5 GB per table. See <a href="trial-limits.html">Trial limits</a>.</li>
-  <li><b>You must be able to reach the agent.</b> If you see "Could not reach your AI agent", you are not on the network where the agent runs. See <a href="install.html">Connect your machine</a>.</li>
-  <li><b>Non-admins</b> see the tables but not the Connect data box.</li>
-  <li><b>Tables made by jobs and views</b> appear here by themselves. You do not add them.</li>
-</ul>
-
-<h2>Next</h2>
-<p><a href="catalog.html">Look at the table in the Catalog</a>, or <a href="sql-editor.html">run a query on it</a>.</p>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/lakehouse">Open "Lakehouse" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="security.html"><small>Previous</small>What leaves your network</a><a class="nx" href="catalog.html"><small>Next</small>Catalog</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

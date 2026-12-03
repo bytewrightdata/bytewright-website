@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jobs · Bytewright docs</title>
-<meta name="description" content="A job is a list of steps that Bytewright runs in order, by hand or on a schedule: build tables, check the data, refresh views, run a notebook. It is how raw data becomes clean data every day without anyone clicking.">
+<meta name="description" content="Jobs: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,172 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html" class=on>Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html" class=on>Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Jobs</h1>
-<p class="lead">A job is a list of steps that Bytewright runs in order, by hand or on a schedule: build tables, check the data, refresh views, run a notebook. It is how raw data becomes clean data every day without anyone clicking.</p>
-<figure><img src="img/jobs.png" alt="The Jobs page with the Daily loan pipeline job and its recent runs">
-<figcaption>The job "Daily loan pipeline" and a finished run with all seven steps.</figcaption></figure>
-
-<h2>What it is</h2>
-<p>Think of a job as a recipe. Each step does one thing. Steps run from top to bottom, and if one fails the job stops there, so a broken step never feeds bad data to the next one.</p>
-
-<h2>The seven kinds of step</h2>
-<div class="tw"><table>
-<tr><th>Step type</th><th>What it does</th><th>You fill in</th></tr>
-<tr><td><b>Build a table</b></td><td>Creates or replaces a table from a SELECT.</td><td>The table name and the SELECT</td></tr>
-<tr><td><b>SQL statement</b></td><td>Runs one statement. For a SELECT, its row count is kept as the result.</td><td>The SQL</td></tr>
-<tr><td><b>Data check</b></td><td>Runs a SELECT that looks for bad rows. <b>Passes when it finds none.</b> Fails the job if it finds any.</td><td>A SELECT that returns the rows that break your rule</td></tr>
-<tr><td><b>Import from a database</b></td><td>Copies tables from Postgres or MySQL.</td><td>The name of the environment variable holding the connection string, schema, prefix, tables</td></tr>
-<tr><td><b>Refresh a materialized view</b></td><td>Brings one view up to date. Skipped if no source changed, unless you tick "refresh even if no source changed".</td><td>Pick the view from the list</td></tr>
-<tr><td><b>Run a notebook</b></td><td>Runs one of your notebooks from top to bottom in a fresh Python session.</td><td>Pick the notebook; the most minutes it may take</td></tr>
-<tr><td><b>Lakehouse housekeeping</b></td><td>Tidies an Iceberg table: merges small files and removes old versions. For full setups; a trial does not need it.</td><td>Pick the table; days of versions to keep</td></tr>
-</table></div>
-<p>Where a step needs something that already exists (a view, a notebook, a table), the form shows a list to pick from. SQL boxes show the names of the tables you can use.</p>
-
-<h2>Create a job</h2>
-<ol class="steps">
-<li>Open <b>Jobs</b> and click <b>New job</b>. Give it a name.</li>
-<li>Choose when it runs:
-  <ul><li><b>Run manually</b>: only when someone clicks Run now.</li>
-  <li><b>On a schedule</b>: at set times. See "Schedules" below.</li>
-  <li><b>After another job</b>: starts when the job you pick finishes well.</li></ul></li>
-<li>Set <b>retries</b>: how many times to try again if the job fails (0 to 5).</li>
-<li>Fill in the first step: choose its type, give it a name, fill in its fields.</li>
-<li>Click <b>+ add a step</b> for each further step. Order matters: put builds before the checks that test them.</li>
-<li>Click <b>Save</b>. The job appears in the list.</li>
-</ol>
-<figure><img src="img/job-form.png" alt="The job form with steps of different types">
-<figcaption>Editing "Daily loan pipeline". Each step has a type, a name and its own fields.</figcaption></figure>
-
-<h2>Schedules</h2>
-<p>A schedule is five values: minute, hour, day of month, month, weekday. <code>*</code> means "every".</p>
-<div class="tw"><table>
-<tr><th>You type</th><th>Meaning</th></tr>
-<tr><td><code>0 2 * * *</code></td><td>Every day at 02:00</td></tr>
-<tr><td><code>30 6 * * 1-5</code></td><td>Monday to Friday at 06:30</td></tr>
-<tr><td><code>0 * * * *</code></td><td>Every hour, on the hour</td></tr>
-<tr><td><code>0 9 1 * *</code></td><td>The first day of each month at 09:00</td></tr>
-</table></div>
-<p>Times are in the time zone shown under the job list. The list shows each job's next run. The <b>On</b> tick box pauses a schedule without deleting the job.</p>
-
-<h2>Run a job and read the result</h2>
-<ul>
-  <li><b>Run now</b> starts the job and follows it live. Each step shows its status, rows, time and result.</li>
-  <li><b>Recent runs</b> lists past runs. Click a row to see its steps.</li>
-  <li><b>Rerun from step N</b> appears when a run failed. It starts again at the failed step, so you do not repeat the steps that worked.</li>
-  <li><b>Graph</b> opens the run in <a href="graph-view.html">Graph View</a> as a picture.</li>
-</ul>
-<div class="tw"><table>
-<tr><th>Run status</th><th>Meaning</th></tr>
-<tr><td>queued, running</td><td>Waiting for the agent, or in progress</td></tr>
-<tr><td>succeeded</td><td>Every step finished</td></tr>
-<tr><td>failed</td><td>A step failed. The Error column says which and why.</td></tr>
-<tr><td>skipped</td><td>The run did not start. The reason is shown: for example the daily limit was reached, or two jobs were already running.</td></tr>
-</table></div>
-
-<h3>Loan example: "Daily loan pipeline"</h3>
-<p>Seven steps, every day at 02:00, one retry.</p>
-<p><b>Step 1, Build a table</b>, table <code>customers</code>:</p>
-<pre><code>SELECT customer_id,
-       trim(upper(substr(trim(customer_name), 1, 1)) || lower(substr(trim(customer_name), 2))) AS customer_name,
-       mobile, lower(email) AS email, pan, aadhaar, CAST(date_of_birth AS DATE) AS date_of_birth,
-       city, state, kyc_status
-FROM raw_customers
-WHERE customer_id IS NOT NULL</code></pre>
-<p>Steps 2 and 3 build <code>loans</code> and <code>repayments</code> the same way.</p>
-<p><b>Step 4, Data check</b>, "every loan has a customer". The SELECT returns loans whose customer is missing. No rows means the check passes:</p>
-<pre><code>SELECT l.loan_id FROM loans l LEFT JOIN customers c ON l.customer_id = c.customer_id
-WHERE c.customer_id IS NULL</code></pre>
-<p><b>Step 5, Data check</b>, "outstanding is between 0 and the loan amount":</p>
-<pre><code>SELECT loan_id FROM loans WHERE outstanding &lt; 0 OR outstanding &gt; amount</code></pre>
-<p><b>Step 6, Refresh a materialized view</b>: pick <code>mart_loan_book_by_city</code>.</p>
-<p><b>Step 7, Run a notebook</b>: pick "Loan portfolio review".</p>
-<p>If a bad file arrives one night and step 5 finds a loan with a negative balance, the job stops. The view and the notebook keep yesterday's good numbers, and the run shows as failed with the reason.</p>
-
-<h2>How jobs and materialized views work together</h2>
-<p>They do different work. A <b>job</b> does things in an order you set, at a time you set. A <b>materialized view</b> keeps one summary table fresh by itself.</p>
-<ul>
-  <li>Views set to <b>refresh on change</b> need no job. When the job rebuilds <code>loans</code>, the views that read <code>loans</code> notice and refresh.</li>
-  <li>Add a <b>Refresh a materialized view</b> step when a later step in the same job needs the view to be fresh right then. In the loan example, step 7's notebook reads the view, so step 6 refreshes it first.</li>
-</ul>
-<p>More in <a href="materialized-views.html">Materialized views</a>.</p>
-
-<h2>How it works</h2>
-<p>Bytewright's cloud keeps the job and its schedule. When a run is due, it hands the steps one at a time to your AI agent, which runs them on your data. Only status, row counts and timings come back. Jobs run as their owner, with the owner's role.</p>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Who can do what.</b> Steps that change tables (build, import, refresh a view, housekeeping) need an <b>admin</b>. Other roles can make jobs with checks, SELECTs and their own notebooks. You can edit or delete your own jobs; admins can edit any.</li>
-  <li><b>Trial limits:</b> 3 jobs, 10 steps in a job, 20 runs a day, schedules no more often than hourly, and 2 jobs running at once.</li>
-  <li><b>The agent must be online</b> at the scheduled time. If it is not, the run fails and says so.</li>
-  <li><b>Pausing and switching a schedule back on</b> is written to the Audit log.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/jobs">Open "Jobs" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="dashboards.html"><small>Previous</small>Dashboards</a><a class="nx" href="materialized-views.html"><small>Next</small>Materialized views</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

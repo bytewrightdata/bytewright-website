@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connect your machine · Bytewright docs</title>
-<meta name="description" content="The AI agent is the part of Bytewright that runs on your side, next to your data. This guide starts it with Docker and connects it to your workspace. It is the only step that needs a terminal.">
+<meta name="description" content="Connect your machine: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,182 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html" class=on>Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html" class=on>Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Connect your machine</h1>
-<p class="lead">The AI agent is the part of Bytewright that runs on your side, next to your data. This guide starts it with Docker and connects it to your workspace. It is the only step that needs a terminal.</p>
-<h2>What gets installed</h2>
-<p>Three small services run on your machine. All three stay inside your network.</p>
-<div class="tw"><table>
-<tr><th>Service</th><th>What it does</th><th>Address on your machine</th></tr>
-<tr><td>AI agent</td><td>Runs queries, jobs and uploads on your data. Sends results to your browser.</td><td><code>http://localhost:8091</code></td></tr>
-<tr><td>Python (Jupyter)</td><td>Runs the Python cells of your notebooks.</td><td>internal only</td></tr>
-<tr><td>Apache Superset</td><td>Draws your dashboards.</td><td><code>http://localhost:8098</code></td></tr>
-</table></div>
-
-<h2>How the connection works</h2>
-<div class="flow">
-  <div><b>1. Your agent calls out</b>It connects to Bytewright's cloud over HTTPS and asks "any work for me?".</div><i>→</i>
-  <div><b>2. Work comes back</b>A query or job step, checked and approved by Bytewright's cloud.</div><i>→</i>
-  <div><b>3. The agent runs it</b>On your data, on your machine.</div><i>→</i>
-  <div><b>4. Results go to your browser</b>Directly from the agent. Only counts and timings go to Bytewright's cloud.</div>
-</div>
-<div class="box priv"><b>Network rules you need</b>
-<p>One rule: the machine must be able to reach <code>app.bytewrightdata.com</code> on port 443 (HTTPS), outbound. Bytewright never connects in to your network, so you do not open any inbound port to the internet.</p></div>
-
-<h2>Where will the agent run?</h2>
-<div class="tw"><table>
-<tr><th>Where</th><th>Use this guide</th></tr>
-<tr><td>Your own laptop (macOS, Windows or Linux)</td><td>This page. The browser and the agent are on the same machine, so the address <code>localhost</code> just works.</td></tr>
-<tr><td>A virtual machine in AWS, Azure or Google Cloud</td><td>This page for the install, plus <a href="install-cloud.html">Run the agent on a cloud VM</a> for the VM, its network rules and how your browser reaches it.</td></tr>
-<tr><td>A server for a whole team, or Kubernetes</td><td>Write to us. See "For a team" at the end.</td></tr>
-</table></div>
-
-<h2>Which systems it runs on</h2>
-<div class="tw"><table>
-<tr><th>System</th><th>Notes</th></tr>
-<tr><td><b>Linux</b> (Ubuntu, Debian, AlmaLinux and the Red Hat family, Amazon Linux)</td><td>Servers and cloud VMs. Scheduled jobs run at any hour.</td></tr>
-<tr><td><b>macOS</b></td><td>Uses Docker Desktop for Mac.</td></tr>
-<tr><td><b>Windows 10 or 11</b></td><td>Uses Docker Desktop with WSL 2. Run the Windows command in PowerShell as administrator.</td></tr>
-</table></div>
-<p><b>Laptops sleep.</b> Scheduled jobs run only while the laptop is on and Docker is running. For jobs that must run at night, use a server or a <a href="install-cloud.html">cloud VM</a>.</p>
-
-<h2>What you need</h2>
-<ul>
-  <li><b>An admin sign-in</b> to your workspace.</li>
-  <li><b>A machine:</b> we suggest 8 GB of RAM, 2 CPU cores and 10 GB of free disk.</li>
-  <li><b>Administrator rights</b> on it (<code>sudo</code> on Linux, "Run as administrator" on Windows), only if Docker has to be installed.</li>
-</ul>
-<p>You do not need to install Docker first. The install command sets it up when it is missing, after asking you.</p>
-
-<h2>Steps</h2>
-<ol class="steps">
-<li><b>Get your install command.</b><br>In the web app open <b>Users &amp; AI agents</b> and click <b>Create a registration code</b>. A box shows one command with your code already in it. Pick the tab for your system (<b>Linux or macOS</b>, or <b>Windows</b>) and click <b>Copy</b>.</li>
-<li><b>Run it on the machine where your data lives.</b>
-  <ul><li><b>Linux or macOS:</b> paste it into a terminal. It looks like this:
-<pre><code>curl -fsSL https://app.bytewrightdata.com/install.sh | bash -s -- bwr_your_code</code></pre></li>
-  <li><b>Windows:</b> open PowerShell with <b>Run as administrator</b> and paste it. It looks like this:
-<pre><code>&amp; ([scriptblock]::Create((irm https://app.bytewrightdata.com/install.ps1))) bwr_your_code</code></pre></li></ul></li>
-<li><b>Watch it finish.</b><br>The command prints six steps and ends with <b>Agent online</b>. In the web app, the box changes to "✓ Agent online" by itself, and step 1 of Getting started is ticked.</li>
-</ol>
-
-<h3>What the command does</h3>
-<div class="tw"><table>
-<tr><th>Step</th><th>What happens</th></tr>
-<tr><td>1. Checks the machine</td><td>System, processor type, free disk space</td></tr>
-<tr><td>2. Docker</td><td>Uses Docker if it is there. If not, it asks, then installs it: Docker Engine on a Linux server, Docker Desktop on a Mac or Windows machine (with WSL 2 on Windows).</td></tr>
-<tr><td>3. Asks your workspace</td><td>Checks your code and finds the right version for this machine</td></tr>
-<tr><td>4. Downloads</td><td>The Bytewright AI agent, about 600 MB. It verifies the file, loads it and deletes the download.</td></tr>
-<tr><td>5. Starts</td><td>Writes the settings to a folder named <code>bytewright</code> in your home folder, loads the loan example's made-up tables, and starts the three services</td></tr>
-<tr><td>6. Waits</td><td>Until your workspace sees the agent online</td></tr>
-</table></div>
-
-<h3>Good to know before you run it</h3>
-<ul>
-  <li><b>Read it first if you like.</b> The script is plain text. Open <a href="https://app.bytewrightdata.com/install.sh">app.bytewrightdata.com/install.sh</a> (or <a href="https://app.bytewrightdata.com/install.ps1">install.ps1</a> for Windows) to see exactly what it will do.</li>
-  <li><b>The code works once</b> and for 24 hours. If the download stops halfway, run the same command again: the code is only used up when the agent connects.</li>
-  <li><b>Windows may ask for one restart</b> while WSL 2 or Docker Desktop is being set up. Restart, then run the same command again.</li>
-  <li><b>Docker Desktop has its own licence.</b> It is free for personal use and small companies. Larger companies (over 250 staff or $10 million revenue) need a Docker subscription. This applies to Mac and Windows; Docker on a Linux server is free.</li>
-  <li><b>Options:</b> add <code>--yes</code> to skip the Docker question, <code>--no-sample-data</code> to start without the loan example (on Windows: <code>-Yes</code>, <code>-NoSampleData</code>).</li>
-  <li><b>Locked-down servers:</b> the machine must reach <code>app.bytewrightdata.com</code>, and Docker's own download sites for Docker and the Python image. If those are blocked, ask your IT team to install Docker and allow them first.</li>
-</ul>
-
-<figure><img src="img/users.png" alt="The Users and AI agents page with one agent online">
-<figcaption>Users &amp; AI agents: the connected agent, its version and when it was last seen.</figcaption></figure>
-
-<h2>Day-to-day commands</h2>
-<p>Run these in the <code>bytewright</code> folder in your home folder.</p>
-<div class="tw"><table>
-<tr><th>To do this</th><th>Run</th></tr>
-<tr><td>See what is running</td><td><code>docker compose ps</code></td></tr>
-<tr><td>Read the agent's log</td><td><code>docker compose logs -f agent</code></td></tr>
-<tr><td>Stop everything (data is kept)</td><td><code>docker compose stop</code></td></tr>
-<tr><td>Start again</td><td><code>docker compose up -d</code></td></tr>
-<tr><td>Remove this side and its data, then start fresh</td><td><code>docker compose down -v</code>, delete the <code>bytewright</code> folder, then run a new install command from the web app</td></tr>
-</table></div>
-
-<h2>If something goes wrong</h2>
-<div class="tw"><table>
-<tr><th>What you see</th><th>What it means</th><th>What to do</th></tr>
-<tr><td>"Could not reach your AI agent at http://localhost:8091"</td><td>Your browser cannot reach the agent.</td><td>Use the web app on the same machine where the agent runs. Check <code>docker compose ps</code> shows the agent as running. If the agent is on a cloud VM, open the SSH tunnel: see <a href="install-cloud.html">Run the agent on a cloud VM</a>.</td></tr>
-<tr><td>The browser asks whether app.bytewrightdata.com may "access other apps and services on this device" or "connect to devices on your local network"</td><td>Chrome and Edge ask this the first time the page fetches results from the agent at <code>localhost</code>.</td><td>Click <b>Allow</b>. If you clicked Block, open the site settings from the icon left of the address and allow it, then reload.</td></tr>
-<tr><td>Overview says the agent is <b>offline</b></td><td>The agent is stopped, or cannot reach Bytewright's cloud.</td><td>Run <code>docker compose up -d</code>. Check the machine can open <code>https://app.bytewrightdata.com</code>. Read the agent's log.</td></tr>
-<tr><td>"port is already allocated"</td><td>Another program uses port 8091 or 8098.</td><td>Run the install command again with other ports in front: <code>BW_AGENT_PORT=8092 BW_BI_PORT=8099</code>.</td></tr>
-<tr><td>The registration code is refused</td><td>It was used already, or it expired.</td><td>Create a new code in the web app and run the new command.</td></tr>
-<tr><td>A message that the Trial plan allows 1 AI agent</td><td>A trial has one agent, and one is already online.</td><td>Stop the other agent first, or <a href="plan-and-settings.html">ask for an upgrade</a>.</td></tr>
-<tr><td>Dashboards page stays empty</td><td>Superset is still starting, or the BI token is missing.</td><td>Wait two minutes and reload. If it is still empty, check <code>docker compose logs superset-init</code>.</td></tr>
-</table></div>
-
-<div class="box warn"><b>For a team, not only one laptop</b>
-<p>In the default setup the agent listens on <code>localhost</code>, so the web app works from that one machine (or through an SSH tunnel to a VM). For a team, the agent runs on a server inside your network and every user's browser must be able to reach it (on the office network or VPN). There is also a Helm chart for Kubernetes. Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a> and we will set this up with you.</p></div>
-
-<h2>Next</h2>
-<p>With the agent online, <a href="lakehouse.html">add your first table</a>.</p>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/install">Open "Connect your machine" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="nx" href="install-cloud.html"><small>Next</small>On a cloud VM</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

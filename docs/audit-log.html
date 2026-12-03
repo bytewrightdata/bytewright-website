@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Audit log · Bytewright docs</title>
-<meta name="description" content="A record of who did what and when in your workspace. It is built so that an entry cannot be changed or removed without it showing.">
+<meta name="description" content="Audit log: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,138 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html" class=on>Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html" class=on>Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Audit log</h1>
-<p class="lead">A record of who did what and when in your workspace. It is built so that an entry cannot be changed or removed without it showing.</p>
-<figure><img src="img/audit.png" alt="The Audit log page with the hash chain verified badge and a list of entries">
-<figcaption>The Audit log. The first badge shows the log is intact.</figcaption></figure>
-
-<h2>What it is</h2>
-<p>When an auditor or your own compliance officer asks "who looked at customer data last month?", this page is the answer. Bytewright writes an entry for every sign-in, query, report, job run and change to users.</p>
-
-<h2>How to read it</h2>
-<div class="tw"><table>
-<tr><th>Column</th><th>Meaning</th></tr>
-<tr><td>time</td><td>When it happened</td></tr>
-<tr><td>user, role</td><td>Who did it, and the role they had then</td></tr>
-<tr><td>action</td><td>What they did, in plain words: "ran a query", "signed in", "added a user", "job ran"</td></tr>
-<tr><td>detail</td><td>What it touched: table names, masked columns, the job or view name</td></tr>
-<tr><td>hash</td><td>The entry's fingerprint, used for the tamper check</td></tr>
-</table></div>
-
-<h3>What a query entry tells you</h3>
-<p>For "ran a query", the detail lists the tables that were read, then:</p>
-<ul>
-  <li><b>masked: mobile, pan</b> means those columns were hidden for this user.</li>
-  <li><b>personal data shown unmasked</b> means the user saw full values. This is the line compliance looks for.</li>
-  <li><b>from …</b> appears when the query came from a dashboard or notebook instead of the SQL editor.</li>
-</ul>
-
-<h3>Things that get logged</h3>
-<div class="tw"><table>
-<tr><th>Area</th><th>Actions</th></tr>
-<tr><td>Access</td><td>signed in, sign-in failed</td></tr>
-<tr><td>Data</td><td>ran a query, query refused, asked in English, ran Python, opened dashboards</td></tr>
-<tr><td>Reports</td><td>made a report (DPDP X-ray or Cost X-ray)</td></tr>
-<tr><td>Pipelines</td><td>saved a job, job ran, deleted a job, paused a job's schedule, switched it back on, made or dropped a materialized view</td></tr>
-<tr><td>Workspace</td><td>added a user, made a BI token, made an AI agent code, AI agent connected, asked for an upgrade</td></tr>
-</table></div>
-
-<h2>Who sees what</h2>
-<div class="tw"><table>
-<tr><th>Role</th><th>Sees</th></tr>
-<tr><td>admin, compliance</td><td>Everyone's entries. The badge says "showing everyone's entries".</td></tr>
-<tr><td>analyst</td><td>Their own entries only</td></tr>
-</table></div>
-
-<h2>Why it cannot be quietly changed</h2>
-<p>The log is tamper-evident. Each time you open the page Bytewright checks that every entry is still as it was written:</p>
-<ul>
-  <li><b>hash chain verified ✓</b> means every entry is as it was written.</li>
-  <li><b>hash chain BROKEN ✗</b> means something was changed. Write to us straight away.</li>
-</ul>
-
-<h2>What is not in the log</h2>
-<div class="box priv"><b>Names only, never values</b>
-<p>The log holds table and column names, counts and codes. It does not hold data values or the text of queries.</p></div>
-
-<h3>Loan example</h3>
-<p>Asha, an analyst at Bytewright Lending, runs the overdue-customers query. Her entry reads: <i>ran a query · loans, customers · masked: customer_name, mobile, pan</i>.</p>
-<p>The admin runs the same query. That entry reads: <i>ran a query · loans, customers · personal data shown unmasked</i>.</p>
-<p>The <a href="dpdp-xray.html">DPDP X-ray</a> counts entries of the second kind and lists them under "People who saw personal data unmasked".</p>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>The page shows the latest 300 entries.</b> Need an older period for an audit? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.</li>
-  <li><b>Nobody in your workspace can edit or delete entries,</b> including admins.</li>
-  <li><b>The log is kept by Bytewright's cloud,</b> which is why it holds no data values.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/audit-log">Open "Audit log" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="dpdp-xray.html"><small>Previous</small>DPDP X-ray</a><a class="nx" href="cost-dashboard.html"><small>Next</small>Cost dashboard</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plan and settings · Bytewright docs</title>
-<meta name="description" content="See your plan and how much of it is used, ask for an upgrade, rename the workspace and update your profile.">
+<meta name="description" content="Plan and settings: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,138 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html" class=on>Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html">SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html" class=on>Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>Plan and settings</h1>
-<p class="lead">See your plan and how much of it is used, ask for an upgrade, rename the workspace and update your profile.</p>
-<figure><img src="img/settings.png" alt="The Settings page: workspace name, plan facts, usage bars and the profile card">
-<figcaption>Settings. The same usage bars are on the Overview page.</figcaption></figure>
-
-<h2>Your plan</h2>
-<p>The plan's name is shown on <b>Overview</b> and in <b>Settings</b>, with the days left if it has an end date.</p>
-<div class="tw"><table>
-<tr><th>Plan</th><th>For</th></tr>
-<tr><td><b>Trial</b></td><td>15 days to try everything, with limits sized for trying. Every workspace starts here.</td></tr>
-<tr><td><b>Pilot</b></td><td>8 to 10 weeks on real work with Bytewright engineers. We move 2 or 3 of your workloads and measure the savings.</td></tr>
-<tr><td><b>Starter</b></td><td>Small data teams</td></tr>
-<tr><td><b>Business</b></td><td>Mid-size NBFCs, fintechs and insurers</td></tr>
-<tr><td><b>Enterprise</b></td><td>Banks and large insurers</td></tr>
-</table></div>
-
-<h2>What your plan includes</h2>
-<p>The usage box shows a bar for each thing that has a limit:</p>
-<ul>
-  <li>Users, AI agents connected, Tables, Jobs, Materialized views, Your notebooks</li>
-  <li>Queries today and Job runs today (these start again each day)</li>
-</ul>
-<p>A bar that is full is marked <b>at the limit</b>. Under the bars: the largest file you can upload, the most steps in a job, and how often a schedule may run.</p>
-<p>At a limit, only <b>adding</b> stops. Nothing you already have is removed or switched off. The message tells you which limit you reached. The numbers for a trial are in <a href="trial-limits.html">Trial limits</a>.</p>
-
-<h2>Ask for an upgrade</h2>
-<ol class="steps">
-<li>Click <b>Upgrade</b> next to the plan's name on Overview or in Settings.</li>
-<li>Pick the plan you want. Each card says who it is for and what it adds.</li>
-<li>Add a note if you like: team size, workloads, timeline.</li>
-<li>Click <b>Request</b>. You see "Request sent".</li>
-</ol>
-<p>What happens next:</p>
-<ul>
-  <li>Our team contacts you, usually within one working day, to agree the details.</li>
-  <li><b>Nothing changes until then.</b> No payment is taken in the app.</li>
-  <li>The plan's name shows a badge such as "Pilot requested · we'll be in touch". Click <b>change</b> to pick a different plan.</li>
-  <li>When we switch the plan on, the limits lift straight away. You do not reinstall anything, and your data, jobs and dashboards stay as they are.</li>
-</ul>
-
-<h2>When the plan is close to its end</h2>
-<ul>
-  <li><b>In the last 3 days</b> a banner on every page says when the plan ends.</li>
-  <li><b>After the end date</b> the workspace is locked. You can sign in, see the plan and ask for an upgrade, but queries, jobs and views do not run.</li>
-  <li><b>Nothing is deleted.</b> An upgrade unlocks everything as it was.</li>
-</ul>
-
-<h2>Workspace settings</h2>
-<div class="tw"><table>
-<tr><th>Setting</th><th>Meaning</th><th>Who can change it</th></tr>
-<tr><td>Workspace name</td><td>Shown at the top of every page for everyone</td><td>Admin</td></tr>
-<tr><td>Company email</td><td>The email domain users must have, for example @bytewrightlending.in</td><td>Set when the workspace is created</td></tr>
-<tr><td>Created</td><td>The day the workspace was made</td><td></td></tr>
-<tr><td>AI agent</td><td>online or offline</td><td>See <a href="users-and-agents.html">Users and AI agents</a></td></tr>
-</table></div>
-
-<h2>Your profile</h2>
-<p>Change your <b>name</b> and <b>phone</b> and click <b>Save</b>. Your name is shown at the top right next to your role. Your email and role are shown here but cannot be changed by you.</p>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Only admins</b> can rename the workspace and ask for an upgrade.</li>
-  <li><b>Need a longer trial?</b> Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.</li>
-  <li><b>Asking for an upgrade is logged</b> in the Audit log.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/plan-and-settings">Open "Plan and settings" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="users-and-agents.html"><small>Previous</small>Users and AI agents</a><a class="nx" href="trial-limits.html"><small>Next</small>Trial limits</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

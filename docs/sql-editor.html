@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SQL editor · Bytewright docs</title>
-<meta name="description" content="Type a query, click Run, see the rows. The query runs on your side, and personal data comes back masked or in full depending on your role.">
+<meta name="description" content="SQL editor: this guide is in your Bytewright workspace.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' rx='48' fill='%230B1F3A'/%3E%3Ctext x='138' y='212' text-anchor='middle' font-family='Arial' font-weight='700' font-size='200' fill='%23FFFFFF'%3Eb%3C/text%3E%3Crect x='196' y='170' width='38' height='38' rx='8' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,132 +19,29 @@
 </div></header>
 <div class="shell">
 <aside>
-  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Start here</div>
+  <details class="mob"><summary>All guides</summary><div class="menu"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html" class=on>SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div></details>
-  <div class="menu desk"><div class="grp">Start here</div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div></details>
+  <div class="menu desk"><div class="grp">Before you start</div>
 <a href="index.html">Welcome</a>
-<a href="getting-started.html">Getting started</a>
-<a href="install.html">Connect your machine</a>
-<a href="install-cloud.html">On a cloud VM</a>
-<a href="loan-example.html">The loan example</a>
+<a href="requirements.html">What you need</a>
 <a href="security.html">What leaves your network</a>
-<div class="grp">Data</div>
-<a href="lakehouse.html">Lakehouse</a>
-<a href="catalog.html">Catalog</a>
-<div class="grp">Analyze</div>
-<a href="sql-editor.html" class=on>SQL editor</a>
-<a href="ask-bytewright.html">Ask Bytewright</a>
-<a href="notebooks.html">Notebooks</a>
-<a href="dashboards.html">Dashboards</a>
-<div class="grp">Pipelines</div>
-<a href="jobs.html">Jobs</a>
-<div class="grp">Views</div>
-<a href="materialized-views.html">Materialized views</a>
-<a href="graph-view.html">Graph View</a>
-<div class="grp">Govern</div>
-<a href="dpdp-xray.html">DPDP X-ray</a>
-<a href="audit-log.html">Audit log</a>
-<div class="grp">Cost</div>
-<a href="cost-dashboard.html">Cost dashboard</a>
-<a href="cost-xray.html">Cost X-ray</a>
-<div class="grp">Workspace</div>
-<a href="users-and-agents.html">Users and AI agents</a>
-<a href="plan-and-settings.html">Plan and settings</a>
 <a href="trial-limits.html">Trial limits</a>
-<a href="faq.html">Questions and help</a></div>
+<a href="faq.html">Questions and help</a>
+<div class="grp">Every feature</div><a href="https://app.bytewrightdata.com/#guides">Guides, in your workspace</a></div>
 </aside>
 <main>
 <article>
 <h1>SQL editor</h1>
-<p class="lead">Type a query, click Run, see the rows. The query runs on your side, and personal data comes back masked or in full depending on your role.</p>
-<figure><img src="img/sql-masked.png" alt="The SQL editor as an analyst: name, mobile and PAN columns are masked">
-<figcaption>An analyst's result. The lock on a column heading means it is masked for this role.</figcaption></figure>
-
-<h2>How to use it</h2>
-<ol class="steps">
-<li>Open <b>SQL editor</b> and type a query in the box.</li>
-<li>Click <b>Run</b>, or press <b>Ctrl+Enter</b> (<b>Cmd+Enter</b> on a Mac).</li>
-<li>Read the result. The badges above the table tell you how many rows came back, how long it took, which columns were masked, and how many typed values stayed in your browser.</li>
-</ol>
-
-<h3>Loan example</h3>
-<p>The ten largest overdue loans, with who to call:</p>
-<pre><code>SELECT c.customer_name, c.mobile, c.pan, c.city, l.loan_id, l.product, l.days_past_due, l.outstanding
-FROM loans l JOIN customers c ON l.customer_id = c.customer_id
-WHERE l.days_past_due &gt; 30
-ORDER BY l.outstanding DESC
-LIMIT 10</code></pre>
-<p>An <b>admin</b> sees full names, mobiles and PANs. An <b>analyst</b> runs the same text and sees the picture above.</p>
-
-<h2>How masking works</h2>
-<p>Before the query runs, Bytewright looks at which columns you asked for and at your role. For an analyst, personal-data columns are masked on your side, so the full value never reaches the analyst's browser.</p>
-<div class="tw"><table>
-<tr><th>Kind</th><th>Full value (made up)</th><th>What an analyst sees</th></tr>
-<tr><td>Name</td><td>Meera Kulkarni</td><td>M*** K***</td></tr>
-<tr><td>Mobile</td><td>9812345678</td><td>XXXXXX5678</td></tr>
-<tr><td>Email</td><td>meera.kulkarni7@example.com</td><td>m***@example.com</td></tr>
-<tr><td>PAN</td><td>ABCPK1234F</td><td>XXXXX1234X</td></tr>
-<tr><td>Aadhaar</td><td>2345 6789 0123</td><td>XXXX-XXXX-0123</td></tr>
-<tr><td>Date of birth</td><td>1988-04-17</td><td>XXXX-XX-XX</td></tr>
-</table></div>
-<p>Analysts can still count, group and join on these tables. They cannot read who a person is. Admin and compliance roles see full values, and every time they do, the <a href="audit-log.html">Audit log</a> notes "personal data shown unmasked".</p>
-
-<h2>How typed values stay private</h2>
-<p>When you type <code>WHERE city = 'Pune'</code> or <code>WHERE mobile = '9812345678'</code>, the value is taken out before the query is sent to Bytewright's cloud. The real value goes only to your AI agent.</p>
-<p>Click <b>What Bytewright's cloud saw</b> under any result to see the exact text that was sent.</p>
-
-<h2>What you can type</h2>
-<ul>
-  <li><b>SELECT queries</b> on any table or materialized view in the Catalog. Every role.</li>
-  <li><b>Materialized view statements</b>, admins only:
-<pre><code>CREATE MATERIALIZED VIEW mart_overdue_by_product AS
-SELECT product, overdue_bucket, count(*) AS loans, sum(outstanding) AS outstanding
-FROM loans GROUP BY product, overdue_bucket;
-
-REFRESH MATERIALIZED VIEW mart_overdue_by_product;
-SHOW MATERIALIZED VIEWS;
-DROP MATERIALIZED VIEW mart_overdue_by_product;</code></pre></li>
-</ul>
-<p>To build or change ordinary tables, use a step in a <a href="jobs.html">job</a>. That way the change is repeatable and shows up in <a href="graph-view.html">Graph View</a>.</p>
-
-<h2>Good to know</h2>
-<ul>
-  <li><b>Row limit.</b> A trial shows up to 10,000 rows per result. When there are more, the badge says "more not shown: your plan's limit". Add a <code>WHERE</code> or summarise with <code>GROUP BY</code>.</li>
-  <li><b>Daily limit.</b> A trial allows 1,000 queries a day for the workspace. Overview shows how many are used.</li>
-  <li><b>"Could not reach your AI agent"</b> means your browser is not on the network where the agent runs.</li>
-  <li><b>Results are not saved.</b> Leave the page and they are gone. To keep a query with its notes, use a <a href="notebooks.html">notebook</a>.</li>
-</ul>
+<p class="lead">This guide is now inside your workspace.</p>
+<div class="box"><b>Sign in to read it</b>
+<p><a href="https://app.bytewrightdata.com/#guides/sql-editor">Open "SQL editor" in your workspace</a>. You find every guide there under <b>Guides</b> in the menu.</p>
+<p>No workspace yet? <a href="../#try">Ask for a free 15-day trial</a>.</p></div>
 </article>
-<div class="pn"><a href="catalog.html"><small>Previous</small>Catalog</a><a class="nx" href="ask-bytewright.html"><small>Next</small>Ask Bytewright</a></div>
 <footer>Stuck, or something here is wrong? Write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.
   All examples use made-up data: no real people or companies.</footer>
 </main>

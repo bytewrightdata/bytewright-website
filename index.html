@@ -75,6 +75,11 @@
   .step:before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;font-weight:700;margin-bottom:16px}
   .step h4{font-size:18px;margin-bottom:6px}
   .step p{color:var(--muted);font-size:15px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+  .shots figure{margin:0}
+  .shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(11,31,58,.10)}
+  .shots figcaption{font-size:14.5px;color:var(--muted);margin-top:10px}
+  @media (max-width:820px){ .shots{grid-template-columns:1fr} }
 
   /* deploy */
   .deploy{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
@@ -263,6 +268,12 @@
       <div class="step"><h4>Query</h4><p>Use SQL in the browser or connect your BI tools. Each query is routed to the most efficient engine.</p></div>
       <div class="step"><h4>Govern</h4><p>Sensitive fields are masked, every access is logged, and costs are tracked per team.</p></div>
     </div>
+    <div class="shots">
+      <figure><img src="img/product-masked-query.png" width="2040" height="1290" loading="lazy" alt="A query result in Bytewright where customer name, mobile and PAN are masked for an analyst">
+        <figcaption><b>Masked by role.</b> The same query shows an analyst masked names, mobiles and PANs. Sample data.</figcaption></figure>
+      <figure><img src="img/product-dashboard.png" width="2040" height="1290" loading="lazy" alt="A loan portfolio dashboard in Bytewright with headline numbers and charts">
+        <figcaption><b>Dashboards on your own data.</b> Every new workspace starts with this sample loan book.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -301,7 +312,7 @@
     <div>
       <h2 class="sec-title">Built to be on your side of the bill.</h2>
       <p class="sec-sub">Most platforms make money when you use more compute on their platform. Bytewright is built to lower your total data cost: we run your work on the most efficient engine, wherever it lives, on open tables you own.</p>
-      <p class="sec-sub">Our team has built core lakehouse infrastructure and data platforms that process tens of terabytes a day at global scale.</p>
+      <p class="sec-sub">Bytewright is built on open, proven building blocks you can inspect: Apache Iceberg, DuckDB and Apache Superset. Nothing you build on it is locked in.</p>
     </div>
     <div class="compare">
       <table>
@@ -331,7 +342,8 @@
           <li>Personal data found and masked for each role</li>
           <li>DPDP X-ray and Cost X-ray reports</li>
           <li>Jobs, pipelines and materialized views</li>
-          <li>No card needed. We set it up with you.</li>
+          <li>Starts with a sample loan book, so you can explore before loading your own data</li>
+          <li>One command connects your machine in minutes. No card needed.</li>
         </ul>
       </div>
       <div>
@@ -391,7 +403,7 @@
         <label>Current data platform
           <select name="platform">
             <option>Databricks</option><option>Snowflake</option><option>BigQuery</option>
-            <option>AWS (EMR / Athena / Redshift)</option><option>Microsoft Fabric / Synapse</option>
+            <option>AWS (EMR / Athena / Redshift)</option><option>Microsoft Fabric / Synapse (Cost X-ray coming soon)</option>
             <option>Self-managed / open source</option><option>Other</option>
           </select>
         </label>
