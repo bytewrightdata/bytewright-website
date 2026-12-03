@@ -47,6 +47,7 @@
   .hero p.lead{color:var(--soft);font-size:20px;max-width:640px;margin:22px 0 36px}
   .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
   .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+  .soon{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#92400E;background:#FDE68A;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
   .pill{border:1px solid rgba(159,179,204,.3);color:var(--soft);padding:7px 14px;border-radius:999px;font-size:14px}
 
   /* sections */
@@ -228,7 +229,7 @@
         <p>Every workload runs on the cheapest engine that meets its speed requirement.</p>
         <ul>
           <li>Cost X-ray of your current spend</li>
-          <li>Smart routing across DuckDB, Trino and Spark</li>
+          <li>Smart routing across DuckDB, Trino and Spark <span class="soon">Trino and Spark launching soon</span></li>
           <li>Idle shutdown and right-sizing</li>
           <li>Cost by team, job and query</li>
         </ul>
@@ -302,7 +303,7 @@
       </div>
     </div>
     <div class="stack">
-      <span class="chip">Apache Iceberg</span><span class="chip">Trino</span><span class="chip">DuckDB</span><span class="chip">Apache Spark</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">On-prem</span>
+      <span class="chip">Apache Iceberg</span><span class="chip">Trino <span class="soon">launching soon</span></span><span class="chip">DuckDB</span><span class="chip">Apache Spark <span class="soon">launching soon</span></span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">On-prem</span>
     </div>
   </div>
 </section>
@@ -363,7 +364,7 @@
           <select name="interest"><option>Everything</option><option>SQL and notebooks on our data</option><option>DPDP X-ray (personal data)</option><option>Cost X-ray (our data bill)</option><option>Dashboards</option></select>
         </label>
         <label class="consent"><input type="checkbox" name="consent" required>
-          <span>Bytewright may use these details to add me to the waitlist, set up my trial and contact me about it. We keep them only for that, and delete them when you ask: write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>.</span></label>
+          <span>Bytewright may use these details to add me to the waitlist, set up my trial and contact me about it. We keep them only for that, and delete them when you ask: write to <a href="mailto:help@bytewrightdata.com">help@bytewrightdata.com</a>. See our <a href="docs/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
         <span class="err" id="terr-consent" aria-live="polite"></span>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-msg bad" id="trial-error" role="alert" hidden></div>
@@ -429,7 +430,7 @@
 <footer>
   <div class="wrap foot">
     <span><strong style="color:var(--ink)">bytewright</strong><span style="color:var(--teal)">.</span> Building the AI-ready data foundation for modern enterprises.</span>
-    <span>© <span id="yr"></span> Bytewright · <a href="mailto:hello@bytewrightdata.com">hello@bytewrightdata.com</a></span>
+    <span>© <span id="yr"></span> Bytewright · <a href="docs/privacy.html">Privacy</a> · <a href="docs/terms.html">Terms</a> · <a href="mailto:hello@bytewrightdata.com">hello@bytewrightdata.com</a></span>
   </div>
 </footer>
 
