@@ -147,7 +147,7 @@
 <tr><td>2. Docker</td><td>Uses Docker if it is there. If not, it asks, then installs it: Docker Engine on a Linux server, Docker Desktop on a Mac or Windows machine (with WSL 2 on Windows).</td></tr>
 <tr><td>3. Asks your workspace</td><td>Checks your code and finds the right version for this machine</td></tr>
 <tr><td>4. Downloads</td><td>The Bytewright AI agent, about 600 MB. It verifies the file, loads it and deletes the download.</td></tr>
-<tr><td>5. Starts</td><td>Writes the settings to a folder named <code>bytewright</code> in your home folder, loads a few made-up sample tables, and starts the three services</td></tr>
+<tr><td>5. Starts</td><td>Writes the settings to a folder named <code>bytewright</code> in your home folder, loads the loan example's made-up tables, and starts the three services</td></tr>
 <tr><td>6. Waits</td><td>Until your workspace sees the agent online</td></tr>
 </table></div>
 
@@ -157,7 +157,7 @@
   <li><b>The code works once</b> and for 24 hours. If the download stops halfway, run the same command again: the code is only used up when the agent connects.</li>
   <li><b>Windows may ask for one restart</b> while WSL 2 or Docker Desktop is being set up. Restart, then run the same command again.</li>
   <li><b>Docker Desktop has its own licence.</b> It is free for personal use and small companies. Larger companies (over 250 staff or $10 million revenue) need a Docker subscription. This applies to Mac and Windows; Docker on a Linux server is free.</li>
-  <li><b>Options:</b> add <code>--yes</code> to skip the Docker question, <code>--no-sample-data</code> to skip the sample tables (on Windows: <code>-Yes</code>, <code>-NoSampleData</code>).</li>
+  <li><b>Options:</b> add <code>--yes</code> to skip the Docker question, <code>--no-sample-data</code> to start without the loan example (on Windows: <code>-Yes</code>, <code>-NoSampleData</code>).</li>
   <li><b>Locked-down servers:</b> the machine must reach <code>app.bytewrightdata.com</code>, and Docker's own download sites for Docker and the Python image. If those are blocked, ask your IT team to install Docker and allow them first.</li>
 </ul>
 

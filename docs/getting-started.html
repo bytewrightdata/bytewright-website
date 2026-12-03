@@ -86,13 +86,22 @@
 <h1>Getting started</h1>
 <p class="lead">Five steps take you from an empty workspace to a working pipeline. The Overview page in the app shows the same five steps and ticks each one off when it is done.</p>
 <figure><img src="img/overview.png" alt="The Overview page with the Getting started list: two of five steps done">
-<figcaption>The Getting started list on the Overview page. Each step has a button that takes you to the right page and a "How?" link to its guide.</figcaption></figure>
+<figcaption>The Overview page of a new workspace: the sample-data bar at the top, and the Getting started list. Each step has a button that takes you to the right page and a "How?" link to its guide.</figcaption></figure>
+
+<h2>Your workspace starts with a sample</h2>
+<p>So that no page is empty on day one, a new workspace comes with a small made-up loan book: three raw tables, three cleaned tables, four materialized views, a job, a notebook and a dashboard. It is set up by itself in about a minute after your machine connects. <a href="loan-example.html">The loan example</a> describes every piece.</p>
+<ul>
+  <li><b>Try anything on it.</b> Run queries, open Graph View, run the DPDP X-ray, press Run all in the notebook.</li>
+  <li><b>It does not count toward your plan,</b> and it does not tick the Getting started list. Those steps are for your own data.</li>
+  <li><b>Clear it with one button.</b> An admin clicks <b>Clear sample data</b> in the bar at the top (twice, to confirm). The sample's tables, job, views, notebook and dashboard are removed, your own work is kept, and the bar is gone for good.</li>
+  <li><b>Don't want it at all?</b> Add <code>--no-sample-data</code> to the install command (<code>-NoSampleData</code> on Windows).</li>
+</ul>
 
 <h2>Before you start</h2>
 <ul>
   <li><b>A sign-in.</b> Bytewright sends your admin a link to set a password. Sign in at <a href="https://app.bytewrightdata.com">app.bytewrightdata.com</a>.</li>
   <li><b>A machine</b> for the AI agent. For a trial, your own laptop is fine. The install command sets up Docker if it is missing.</li>
-  <li><b>Some data.</b> A CSV or Parquet file is enough. No data handy? Use the made-up loan files from <a href="loan-example.html">the loan example</a>.</li>
+  <li><b>Some data of your own,</b> when you are ready. A CSV or Parquet file is enough. Until then, the sample is there to explore.</li>
 </ul>
 
 <h2>The five steps</h2>
@@ -118,9 +127,9 @@
 <p>Steps 1, 2 and 5 change the workspace, so they need an <b>admin</b>. Steps 3 and 4 work for every role. Progress is counted for the whole workspace, so everyone sees the same ticks. <b>Hide</b> removes the list from your own Overview page only.</p></div>
 
 <h2>The same five steps with the loan example</h2>
-<p>Sunrise Lending is a made-up lender with 400 customers. This is what its admin does on day one:</p>
+<p>Bytewright Lending is a made-up lender with 400 customers. This is what its admin does on day one:</p>
 <div class="tw"><table>
-<tr><th>Step</th><th>What Sunrise Lending does</th></tr>
+<tr><th>Step</th><th>What Bytewright Lending does</th></tr>
 <tr><td>1. Connect</td><td>Starts the AI agent on a laptop. Overview shows "AI agent: online".</td></tr>
 <tr><td>2. Add a table</td><td>Uploads three files as <code>raw_customers</code>, <code>raw_loans</code> and <code>raw_repayments</code>.</td></tr>
 <tr><td>3. Query</td><td>Runs <code>SELECT product, count(*) FROM raw_loans GROUP BY product</code>.</td></tr>
