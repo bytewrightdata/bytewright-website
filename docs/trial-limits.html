@@ -65,6 +65,22 @@
 </table></div>
 <p>The Overview and Settings pages show how much of each limit you have used. The sample loan book a workspace starts with is not counted.</p>
 
+<h2>How big a table works well</h2>
+<p>In a trial, queries run on one machine: the one your AI agent is on. That suits tables up to a few gigabytes each. Here is what we measured on a small cloud machine of the <a href="requirements.html">suggested size</a> (2 processor cores, 8 GB of RAM).</p>
+<div class="tw"><table>
+<tr><th>Table size (as text)</th><th>Rows</th><th>A filter with a sum</th><th>Group-bys</th><th>Joins, distinct counts, text search, ranking</th><th>Sorting the whole table into a new table</th></tr>
+<tr><td>1 GB</td><td>7 million</td><td>under 1 second</td><td>under 1 second</td><td>1 to 3 seconds</td><td>40 seconds</td></tr>
+<tr><td>4 GB</td><td>33 million</td><td>under 1 second</td><td>2 to 3 seconds</td><td>8 to 22 seconds</td><td>3.5 minutes</td></tr>
+<tr><td>8 GB</td><td>67 million</td><td>under 1 second</td><td>4 to 7 seconds</td><td>19 to 45 seconds</td><td>8 minutes</td></tr>
+<tr><td>16 GB</td><td>133 million</td><td>2 seconds</td><td>11 to 13 seconds</td><td>40 to 100 seconds</td><td>17 minutes</td></tr>
+</table></div>
+<ul>
+  <li><b>These are our test numbers, not a promise.</b> They come from a made-up loan table with nine columns. Wide tables and long text columns take longer; a machine with more cores is faster.</li>
+  <li><b>Best for tables up to about 5 GB each</b>, which is also the trial's limit per table. Above that, joins take most of a minute and rebuilding a table takes many minutes.</li>
+  <li><b>Keep free disk at least twice the size of your biggest table.</b> Sorting or rebuilding a whole table needs working space about as large as the table itself. In our test a 16 GB table could not be sorted on a machine with 20 GB free.</li>
+  <li><b>Bigger jobs</b> need a bigger machine today. Running them on Spark is launching soon.</li>
+</ul>
+
 <h2>What happens at a limit</h2>
 <ul>
   <li><b>Only adding stops.</b> You get one plain sentence, for example "The Trial plan allows 3 jobs. Upgrade to add more."</li>
