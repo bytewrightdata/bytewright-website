@@ -41,6 +41,17 @@
   .hero{background:var(--navy);color:#fff;padding:96px 0 104px;position:relative;overflow:hidden}
   .hero:after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;
     background:radial-gradient(circle,rgba(20,184,166,.22),rgba(20,184,166,0) 65%);pointer-events:none}
+  /* the looping picture behind the top section (img/hero-loop.*, made by hero-video-src/render.py); wide screens only */
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0;display:none}
+  .hero .wrap{position:relative;z-index:2}
+  @media (min-width:1360px){
+    .hero-bg{display:block}
+    .hero:after{display:none}
+    .hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 43%,rgba(11,31,58,0) 53%)}
+    .hero .wrap h1{max-width:580px;font-size:50px} .hero .wrap p.lead{max-width:560px} .hero .wrap .pills{max-width:580px}
+  }
+  @media (prefers-reduced-motion:reduce){.hero-bg{display:none}}
   .eyebrow{display:inline-block;color:var(--teal);font-weight:700;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:18px}
   .hero h1{font-size:56px;line-height:1.08;letter-spacing:-1.5px;max-width:760px;font-weight:700}
   .hero h1 em{font-style:normal;color:var(--teal)}
@@ -169,7 +180,7 @@
       <li><a href="#platform">Platform</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#deploy">Deployment</a></li>
-      <li><a href="#why">Why Bytewright</a></li>
+      <li><a href="#why">Why Bytewright?</a></li>
       <li><a href="docs/">Docs</a></li>
     </ul>
     <a href="#try" class="btn btn-teal">Join the waitlist</a>
@@ -177,6 +188,9 @@
 </header>
 
 <section class="hero">
+  <video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="img/hero-loop.webm" type="video/webm"><source src="img/hero-loop.mp4" type="video/mp4">
+  </video>
   <div class="wrap">
     <span class="eyebrow">The AI-ready data platform</span>
     <h1>Building the <em>AI-ready</em> data foundation for modern enterprises.</h1>
@@ -403,7 +417,7 @@
         <label>Current data platform
           <select name="platform">
             <option>Databricks</option><option>Snowflake</option><option>BigQuery</option>
-            <option>AWS (EMR / Athena / Redshift)</option><option>Microsoft Fabric / Synapse (Cost X-ray coming soon)</option>
+            <option>AWS (EMR / Athena / Redshift)</option>
             <option>Self-managed / open source</option><option>Other</option>
           </select>
         </label>
